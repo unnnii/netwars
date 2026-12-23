@@ -1,0 +1,243 @@
+/* ================================================================== */
+/*  ZEROTRACE — OS window chrome (panels as desktop windows)           */
+/* ================================================================== */
+
+.win {
+  --win-accent: var(--accent, var(--cyan));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--win-accent) 7%, transparent), transparent 56%),
+    linear-gradient(180deg, rgba(13, 20, 44, 0.9) 0%, rgba(7, 11, 26, 0.93) 100%);
+  box-shadow:
+    0 22px 48px -26px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.win-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--win-accent) 62%, #d6ecff);
+  border-bottom: 1px solid color-mix(in srgb, var(--win-accent) 24%, var(--line));
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--win-accent) 15%, transparent), transparent 52%),
+    linear-gradient(180deg, rgba(23, 34, 68, 0.92), rgba(10, 15, 34, 0.94));
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.win-dots {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.win-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--red) 68%, transparent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--red) 45%, transparent);
+}
+
+.win-dots i:nth-child(2) {
+  background: color-mix(in srgb, var(--amber) 68%, transparent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--amber) 40%, transparent);
+}
+
+.win-dots i:nth-child(3) {
+  background: color-mix(in srgb, var(--lime) 62%, transparent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--lime) 35%, transparent);
+}
+
+.win-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.win-name b {
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: #ecf9ff;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--win-accent) 50%, transparent);
+}
+
+.win-name em {
+  overflow: hidden;
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  opacity: 0.88;
+}
+
+.win-name em::before {
+  content: '— ';
+  opacity: 0.55;
+}
+
+.win-right {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.win-ctrls {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--dim);
+}
+
+.win-right + .win-ctrls {
+  margin-left: 2px;
+}
+
+.win-ctrls i {
+  position: relative;
+  display: block;
+  width: 9px;
+  height: 9px;
+  opacity: 0.85;
+}
+
+.win-ctrls .min::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.win-ctrls .max {
+  border: 1.5px solid currentColor;
+}
+
+.win-ctrls .close::before,
+.win-ctrls .close::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.win-ctrls .close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.win-bar.mini {
+  height: 27px;
+  padding: 0 9px;
+  gap: 7px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.win-bar.mini .win-dots i {
+  width: 6px;
+  height: 6px;
+}
+
+.win-bar.mini .win-ctrls {
+  gap: 7px;
+}
+
+.win-bar.mini .win-ctrls i {
+  width: 7px;
+  height: 7px;
+}
+
+.win-bar.mini .win-ctrls .close::before,
+.win-bar.mini .win-ctrls .close::after {
+  width: 8px;
+}
+
+.win-bar.mini .win-name em {
+  font-size: 8.5px;
+}
+
+.win-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.win-tag {
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  color: color-mix(in srgb, var(--win-accent) 78%, #eaf8ff);
+  white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--win-accent) 42%, transparent);
+  background: color-mix(in srgb, var(--win-accent) 8%, transparent);
+}
+
+.win-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--lime);
+}
+
+/* Shared inner padding helper for window bodies that hold plain flows */
+.win-pad {
+  padding: 14px 16px 16px;
+}
+
+@media (max-width: 620px) {
+  .win-bar {
+    height: 30px;
+    padding: 0 8px;
+    gap: 7px;
+    font-size: 9.5px;
+  }
+
+  .win-ctrls {
+    display: none;
+  }
+
+  .win-name em {
+    display: none;
+  }
+
+  .win-right {
+    font-size: 8.5px;
+  }
+}
