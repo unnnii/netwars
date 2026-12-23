@@ -145,7 +145,7 @@ export function GridView() {
           />
 
           <header className="map-head">
-            <div className="eyebrow">// UNIT MAP · 10.42.0.0/24</div>
+            <div className="eyebrow">// UNIT MAP · MODULE 02 · 10.42.0.0/24</div>
             <h1>THE GRID</h1>
           </header>
 

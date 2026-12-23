@@ -7,10 +7,11 @@ import { useUi } from '../state/uiStore';
 import { Icon } from './Icon';
 
 const TABS: { id: ViewId; num: string; label: string }[] = [
-  { id: 'grid', num: '01', label: 'UNIT MAP' },
-  { id: 'rig', num: '02', label: 'RIG' },
-  { id: 'software', num: '03', label: 'SOFTWARE' },
-  { id: 'defense', num: '04', label: 'DEFENSE' },
+  { id: 'home', num: '01', label: 'OVERVIEW' },
+  { id: 'grid', num: '02', label: 'UNIT MAP' },
+  { id: 'rig', num: '03', label: 'RIG' },
+  { id: 'software', num: '04', label: 'SOFTWARE' },
+  { id: 'defense', num: '05', label: 'DEFENSE' },
 ];
 
 export function TopBar() {
@@ -46,8 +47,8 @@ export function TopBar() {
       <button
         type="button"
         className="brand"
-        onClick={() => go('grid')}
-        aria-label="ZEROTRACE — go to unit map"
+        onClick={() => go('home')}
+        aria-label="ZEROTRACE — go to system overview"
       >
         <span className="brand-mark" aria-hidden="true">
           Z

@@ -1,6 +1,6 @@
 export type HardwareId = 'cpu' | 'ram' | 'firewall' | 'cooler';
 export type SoftwareId = 'exploit' | 'aegis' | 'laundry';
-export type ViewId = 'grid' | 'rig' | 'software' | 'defense';
+export type ViewId = 'home' | 'grid' | 'rig' | 'software' | 'defense';
 
 export type LogKind = 'sys' | 'info' | 'good' | 'bad' | 'warn' | 'ambient' | 'hack';
 export type LogChannel = 'system' | 'hack' | 'intrusion' | 'ambient';

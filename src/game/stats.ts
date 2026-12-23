@@ -43,6 +43,62 @@ export function getStats(hw: HardwareState, sw: SoftwareState): DerivedStats {
   };
 }
 
+/* ------------------------------------------------------------------ */
+/*  RIG TELEMETRY — headline vitals shown on the overview deck         */
+/* ------------------------------------------------------------------ */
+
+export interface Telemetry {
+  /** Credits minted per second by idle compute. */
+  compute: number;
+  /** CPU core clock, in GHz. */
+  clockGHz: number;
+  /** Combined ICE rating (blackwall + aegis). */
+  defenseLevel: number;
+  /** Heat output per intrusion, in watts. */
+  thermalPower: number;
+  /** Rig power draw at the current clock, in watts. */
+  powerDraw: number;
+}
+
+export function getTelemetry(hw: HardwareState, sw: SoftwareState): Telemetry {
+  const stats = getStats(hw, sw);
+  const powerDraw = Math.round(18 + stats.compute * 4.2 + stats.slots * 3 + hw.firewall * 6 + hw.cooler * 5);
+  return {
+    compute: stats.cps,
+    clockGHz: stats.compute,
+    defenseLevel: stats.defense,
+    thermalPower: 24 * stats.heatMult,
+    powerDraw,
+  };
+}
+
+const PEAK_HW: HardwareState = {
+  cpu: MAX_HW_LEVEL.cpu,
+  ram: MAX_HW_LEVEL.ram,
+  firewall: MAX_HW_LEVEL.firewall,
+  cooler: MAX_HW_LEVEL.cooler,
+};
+const PEAK_SW: SoftwareState = {
+  exploit: MAX_SW_LEVEL.exploit,
+  aegis: MAX_SW_LEVEL.aegis,
+  laundry: MAX_SW_LEVEL.laundry,
+};
+const PEAK_TM = getTelemetry(PEAK_HW, PEAK_SW);
+
+/** Peak values of every gauge at full hardware + software — used to scale meters. */
+export const TELEMETRY_PEAK = {
+  compute: PEAK_TM.compute,
+  clockGHz: PEAK_TM.clockGHz,
+  defenseLevel: PEAK_TM.defenseLevel,
+  powerDraw: PEAK_TM.powerDraw,
+};
+
+/** Log-normalised 0..1 fill so wide-range gauges stay readable at low tiers. */
+export function logGauge(value: number, max: number): number {
+  if (value <= 0 || max <= 0) return 0;
+  return clamp(Math.log10(value + 1) / Math.log10(max + 1), 0, 1);
+}
+
 /** Odds that an intrusion with `attack` beats a target with `defense`. */
 export function successChance(attack: number, defense: number): number {
   const c = 0.5 + 0.9 * ((attack - defense) / (attack + defense));

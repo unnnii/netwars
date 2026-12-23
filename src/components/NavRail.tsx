@@ -13,10 +13,11 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-  { id: 'grid', label: 'MAP', icon: 'grid', num: '01' },
-  { id: 'rig', label: 'RIG', icon: 'cpu', num: '02' },
-  { id: 'software', label: 'SOFTWARE', icon: 'code', num: '03' },
-  { id: 'defense', label: 'DEFENSE', icon: 'shield', num: '04' },
+  { id: 'home', label: 'HOME', icon: 'terminal', num: '01' },
+  { id: 'grid', label: 'MAP', icon: 'grid', num: '02' },
+  { id: 'rig', label: 'RIG', icon: 'cpu', num: '03' },
+  { id: 'software', label: 'SOFTWARE', icon: 'code', num: '04' },
+  { id: 'defense', label: 'DEFENSE', icon: 'shield', num: '05' },
 ];
 
 export function NavRail() {
@@ -39,7 +40,7 @@ export function NavRail() {
 
   return (
     <nav className="navrail" aria-label="Main navigation">
-      <button type="button" className="rail-logo" onClick={() => jump('grid')} aria-label="ZEROTRACE — home">
+      <button type="button" className="rail-logo" onClick={() => jump('home')} aria-label="ZEROTRACE — home">
         <span>Z</span>
       </button>
 

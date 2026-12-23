@@ -38,7 +38,7 @@ interface UiStore {
 let toastSeq = 0;
 
 export const useUi = create<UiStore>((set, get) => ({
-  view: 'grid',
+  view: 'home',
   setView: (view) => set({ view, feedOpen: false }),
   booted: detectHadSave(),
   finishBoot: () => set({ booted: true }),

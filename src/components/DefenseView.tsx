@@ -57,7 +57,7 @@ export function DefenseView() {
   return (
     <div className="view defense-view">
       <ViewHead
-        eyebrow="// ACTIVE COUNTERMEASURES · MODULE 04"
+        eyebrow="// ACTIVE COUNTERMEASURES · MODULE 05"
         title="DEFENSE GRID"
         sub="The grid probes back. Repel intruders for data, keep your credits cool, and never let heat hit 100%."
       >

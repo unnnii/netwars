@@ -27,7 +27,7 @@ export function SoftwareView() {
   return (
     <div className="view sw-view">
       <ViewHead
-        eyebrow="// RESEARCH & PAYLOADS · MODULE 03"
+        eyebrow="// RESEARCH & PAYLOADS · MODULE 04"
         title="SOFTWARE STACK"
         sub="Spend DATA lifted from other runners' vaults. Offense finds richer targets. Defense keeps your credits. Economy makes everything tick faster."
       >

@@ -37,7 +37,7 @@ export function RigView() {
   return (
     <div className="view rig-view">
       <ViewHead
-        eyebrow="// HARDWARE BAY · MODULE 02"
+        eyebrow="// HARDWARE BAY · MODULE 03"
         title="YOUR RIG"
         sub="Spend credits on silicon. Every module keeps working while you are offline — and every upgrade makes you a slightly bigger target."
       >

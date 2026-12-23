@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { BootScreen } from './components/BootScreen';
 import { DefenseView } from './components/DefenseView';
 import { GridView } from './components/GridView';
+import { HomeView } from './components/HomeView';
 import { NavRail } from './components/NavRail';
 import { OfflineModal } from './components/OfflineModal';
 import { RigView } from './components/RigView';
@@ -16,6 +17,10 @@ import { useUi } from './state/uiStore';
 function CurrentView() {
   const view = useUi((s) => s.view);
   switch (view) {
+    case 'home':
+      return <HomeView />;
+    case 'grid':
+      return <GridView />;
     case 'rig':
       return <RigView />;
     case 'software':
@@ -23,7 +28,7 @@ function CurrentView() {
     case 'defense':
       return <DefenseView />;
     default:
-      return <GridView />;
+      return <HomeView />;
   }
 }
 
