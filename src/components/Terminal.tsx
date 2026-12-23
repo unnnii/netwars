@@ -30,19 +30,20 @@ export function Terminal() {
   return (
     <div className="terminal">
       <header className="term-head">
-        <span className="win-dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
         <span className="term-title">
-          <i className="term-dot" /> SIGNAL FEED
+          <i className="term-dot" aria-hidden="true" /> SIGNAL.STREAM
         </span>
-        <span className="term-net">SIMULATED NET</span>
-        <button type="button" className="term-close" onClick={closeFeed} aria-label="Close signal feed">
-          <Icon name="close" size={16} />
+        <span className="term-net">// LIVE FEED</span>
+        <button type="button" className="icon-btn term-close" onClick={closeFeed} aria-label="Close signal feed">
+          <Icon name="close" size={15} />
         </button>
       </header>
+
+      <div className="term-strip" aria-hidden="true">
+        <span>NODE 10.42.0.11</span>
+        <span>CH 0x2A</span>
+        <span>{log.length} EVENTS</span>
+      </div>
 
       <div className="term-body" ref={bodyRef}>
         {log.map((e) => (
@@ -52,7 +53,7 @@ export function Terminal() {
             <span className="log-text">{e.text}</span>
           </div>
         ))}
-        <div className="term-prompt">
+        <div className="term-prompt" aria-hidden="true">
           <span className="prompt-user">root@zerotrace</span>
           <span className="prompt-path">:~$</span>
           <span className="prompt-cursor" />
@@ -61,9 +62,9 @@ export function Terminal() {
 
       <footer className="term-foot">
         <span>
-          <i className="foot-dot" /> AUTOSAVE ON
+          <i className="foot-dot" /> AUTOSAVE · 4s
         </span>
-        <span>NO MERCY</span>
+        <span>SIM NET // NO MERCY</span>
       </footer>
     </div>
   );

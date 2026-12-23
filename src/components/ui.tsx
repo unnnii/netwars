@@ -15,9 +15,7 @@ export function ViewHead({
     <header className="view-head">
       <div className="view-head-main">
         <div className="eyebrow">{eyebrow}</div>
-        <h1 className="view-title" data-text={title}>
-          {title}
-        </h1>
+        <h1 className="view-title">{title}</h1>
         {sub && <p className="view-sub">{sub}</p>}
       </div>
       {children && <div className="view-head-side">{children}</div>}
@@ -25,135 +23,117 @@ export function ViewHead({
   );
 }
 
-export function SectionHead({
-  title,
-  count,
-  hint,
-}: {
-  title: string;
-  count?: number;
-  hint?: string;
-}) {
-  return (
-    <div className="section-head">
-      <h2>
-        <span className="section-mark">▸</span>
-        {title}
-        {count !== undefined && <span className="section-count">{count}</span>}
-      </h2>
-      {hint && <span className="section-hint">{hint}</span>}
-    </div>
-  );
-}
-
 /**
- * OS-style window chrome (Grey Hack / terminal-desktop flavour).
- * `Win` is a full panel; `WinBar` alone lets cards re-use the title strip.
+ * Terminal panel: hairline frame, tiny label row, optional bracket ticks.
+ * Used everywhere a bordered module is needed (map dock, upgrades, defence…).
  */
-export function WinBar({
+export function Panel({
+  label,
   title,
-  code,
-  right,
-  mini = false,
-}: {
-  title: string;
-  code?: string;
-  right?: ReactNode;
-  mini?: boolean;
-}) {
-  return (
-    <header className={`win-bar ${mini ? 'mini' : ''}`}>
-      <span className="win-dots" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </span>
-      <span className="win-name">
-        <b>{title}</b>
-        {code && <em>{code}</em>}
-      </span>
-      {right && <span className="win-right">{right}</span>}
-      <span className="win-ctrls" aria-hidden="true">
-        <i className="min" />
-        <i className="max" />
-        <i className="close" />
-      </span>
-    </header>
-  );
-}
-
-export function Win({
-  title,
-  code,
-  accent,
   right,
   className = '',
   bodyClassName = '',
   children,
 }: {
+  label: string;
   title: string;
-  code?: string;
-  accent?: string;
   right?: ReactNode;
   className?: string;
   bodyClassName?: string;
   children: ReactNode;
 }) {
   return (
-    <section
-      className={`win panel ${className}`}
-      style={accent ? ({ '--accent': accent } as CSSProperties) : undefined}
-    >
-      <WinBar title={title} code={code} right={right} />
-      <div className={`win-body ${bodyClassName}`}>{children}</div>
+    <section className={`panel ${className}`}>
+      <header className="panel-head">
+        <div className="panel-heading">
+          <span className="panel-label">{label}</span>
+          <h3 className="panel-title">{title}</h3>
+        </div>
+        {right && <div className="panel-right">{right}</div>}
+      </header>
+      <div className={`panel-body ${bodyClassName}`}>{children}</div>
     </section>
+  );
+}
+
+/** Slim header strip for upgrade cards that carry their own layout. */
+export function PanelHead({
+  label,
+  title,
+  right,
+}: {
+  label: string;
+  title: string;
+  right?: ReactNode;
+}) {
+  return (
+    <header className="panel-head panel-head-mini">
+      <div className="panel-heading">
+        <span className="panel-label">{label}</span>
+        <span className="panel-title">{title}</span>
+      </div>
+      {right && <div className="panel-right">{right}</div>}
+    </header>
   );
 }
 
 export function MiniStat({
   label,
   value,
+  sub,
   tone,
-  accent,
 }: {
   label: string;
   value: ReactNode;
-  tone?: 'data' | 'credit' | 'warn' | 'good' | 'bad';
-  accent?: string;
+  sub?: string;
+  tone?: 'ink' | 'good' | 'warn' | 'bad' | 'dim';
 }) {
   return (
-    <div
-      className={`mini-stat ${tone ? `tone-${tone}` : ''}`}
-      style={accent ? ({ '--accent': accent } as CSSProperties) : undefined}
-    >
+    <div className={`mini-stat ${tone ? `tone-${tone}` : ''}`}>
       <small>{label}</small>
       <b>{value}</b>
+      {sub && <em>{sub}</em>}
     </div>
   );
 }
 
-/** Cut-corner avatar used by targets, ops and probes. */
+/** Segmented meter — the reference's tiny tick-bar readout. */
+export function SegBar({
+  pct,
+  tone = '',
+  segments = 14,
+  label,
+}: {
+  pct: number;
+  tone?: '' | 'good' | 'warn' | 'bad';
+  segments?: number;
+  label?: string;
+}) {
+  const safe = Math.max(0, Math.min(1, Number.isFinite(pct) ? pct : 0));
+  const on = Math.round(safe * segments);
+  return (
+    <span className={`seg-bar ${tone ? `seg-${tone}` : ''}`} role="img" aria-label={label ?? `${Math.round(safe * 100)}%`}>
+      {Array.from({ length: segments }, (_, i) => (
+        <i key={i} className={i < on ? 'on' : ''} />
+      ))}
+    </span>
+  );
+}
+
 export function Sigil({
-  char,
-  hue,
+  char = '?',
   size = 'md',
   className = '',
 }: {
-  char: string;
-  hue: number;
+  char?: string;
+  hue?: number;
   size?: 'sm' | 'md' | 'lg';
   className?: string;
 }) {
   return (
     <span
       className={`sigil sigil-${size} ${className}`}
-      style={
-        {
-          '--s1': `hsl(${hue} 95% 62%)`,
-          '--s2': `hsl(${(hue + 55) % 360} 90% 42%)`,
-          '--glow': `hsl(${hue} 95% 60%)`,
-        } as CSSProperties
-      }
+      style={{ '--sigil-turn': `${((char || '?').charCodeAt(0) % 7) - 3}deg` } as CSSProperties}
       aria-hidden="true"
     >
       <span>{char}</span>

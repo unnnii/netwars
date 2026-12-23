@@ -2,7 +2,6 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles/base.css';
-import './styles/windows.css';
 import './styles/shell.css';
 import './styles/overlays.css';
 import './styles/views-grid.css';

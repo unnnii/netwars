@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { initAudio, playSfx } from '../game/audio';
 import { HARDWARE, HARDWARE_ORDER, MAX_HW_LEVEL, MAX_SW_LEVEL, SOFTWARE, SOFTWARE_ORDER } from '../game/content';
 import { useGame } from '../game/store';
@@ -10,15 +9,14 @@ interface NavItem {
   id: ViewId;
   label: string;
   icon: IconName;
-  accent: string;
   num: string;
 }
 
 const NAV: NavItem[] = [
-  { id: 'grid', label: 'GRID', icon: 'grid', accent: '#00eaff', num: '01' },
-  { id: 'rig', label: 'RIG', icon: 'cpu', accent: '#8b5cff', num: '02' },
-  { id: 'software', label: 'SOFTWARE', icon: 'code', accent: '#ff2bd6', num: '03' },
-  { id: 'defense', label: 'DEFENSE', icon: 'shield', accent: '#b8ff3c', num: '04' },
+  { id: 'grid', label: 'MAP', icon: 'grid', num: '01' },
+  { id: 'rig', label: 'RIG', icon: 'cpu', num: '02' },
+  { id: 'software', label: 'SOFTWARE', icon: 'code', num: '03' },
+  { id: 'defense', label: 'DEFENSE', icon: 'shield', num: '04' },
 ];
 
 export function NavRail() {
@@ -33,37 +31,54 @@ export function NavRail() {
     (id) => st.software[id] < MAX_SW_LEVEL[id] && st.data >= SOFTWARE[id].tiers[st.software[id] + 1].cost,
   );
 
+  const jump = (id: ViewId) => {
+    initAudio();
+    playSfx('click');
+    setView(id);
+  };
+
   return (
     <nav className="navrail" aria-label="Main navigation">
-      {NAV.map((item) => {
-        const active = view === item.id;
-        let badge: string | null = null;
-        if (item.id === 'rig' && hwReady) badge = 'ready';
-        if (item.id === 'software' && swReady) badge = 'ready';
-        if (item.id === 'defense' && incoming > 0) badge = 'alert';
-        return (
-          <button
-            key={item.id}
-            type="button"
-            className={`nav-item ${active ? 'active' : ''} ${badge === 'alert' ? 'has-alert' : ''}`}
-            style={{ '--accent': item.accent } as CSSProperties}
-            onClick={() => {
-              initAudio();
-              playSfx('click');
-              setView(item.id);
-            }}
-            aria-current={active ? 'page' : undefined}
-          >
-            <span className="nav-num">{item.num}</span>
-            <span className="nav-ico">
-              <Icon name={item.icon} size={22} />
-              {badge === 'ready' && <i className="nav-dot" />}
-              {badge === 'alert' && <i className="nav-alert">{incoming}</i>}
-            </span>
-            <span className="nav-label">{item.label}</span>
-          </button>
-        );
-      })}
+      <button type="button" className="rail-logo" onClick={() => jump('grid')} aria-label="ZEROTRACE — home">
+        <span>Z</span>
+      </button>
+
+      <div className="rail-group">
+        {NAV.map((item) => {
+          const active = view === item.id;
+          let badge: 'ready' | 'alert' | null = null;
+          if (item.id === 'rig' && hwReady) badge = 'ready';
+          if (item.id === 'software' && swReady) badge = 'ready';
+          if (item.id === 'defense' && incoming > 0) badge = 'alert';
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`nav-item ${active ? 'active' : ''} ${badge === 'alert' ? 'has-alert' : ''}`}
+              onClick={() => jump(item.id)}
+              aria-current={active ? 'page' : undefined}
+              aria-label={item.label}
+            >
+              <span className="nav-num" aria-hidden="true">
+                {item.num}
+              </span>
+              <span className="nav-ico">
+                <Icon name={item.icon} size={19} />
+                {badge === 'ready' && <i className="nav-dot" />}
+                {badge === 'alert' && <i className="nav-alert">{incoming}</i>}
+              </span>
+              <span className="nav-label" aria-hidden="true">
+                {item.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="rail-foot" aria-hidden="true">
+        <span>v0.1</span>
+        <i className={incoming > 0 ? 'on' : ''} />
+      </div>
     </nav>
   );
 }

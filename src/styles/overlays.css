@@ -1,9 +1,9 @@
 /* ================================================================== */
-/*  ZEROTRACE — overlays: boot screen, modal, toast, threat vignette   */
+/*  ZEROTRACE — overlays: boot, offline modal, toasts, threat vignette */
 /* ================================================================== */
 
 /* ------------------------------------------------------------------ */
-/*  BOOT SCREEN                                                        */
+/*  BOOT SCREEN                                                         */
 /* ------------------------------------------------------------------ */
 
 .boot {
@@ -16,27 +16,40 @@
   overflow: hidden;
   cursor: pointer;
   background:
-    radial-gradient(900px 600px at 50% 38%, rgba(0, 90, 140, 0.38), transparent 65%),
-    radial-gradient(700px 500px at 80% 90%, rgba(160, 30, 170, 0.22), transparent 65%),
-    #04050c;
-  animation: bootIn 0.5s ease both;
+    radial-gradient(900px 620px at 50% 38%, rgba(255, 255, 255, 0.06), transparent 65%),
+    radial-gradient(700px 500px at 85% 95%, rgba(255, 255, 255, 0.03), transparent 65%),
+    #070707;
+  animation: bootIn 0.4s ease both;
 }
 
 .boot::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(0, 226, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 226, 255, 0.06) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 10%, transparent 72%);
-  mask-image: radial-gradient(ellipse at 50% 45%, #000 10%, transparent 72%);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 45%, #000 18%, transparent 82%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 45%, #000 18%, transparent 82%);
+  opacity: 0.55;
+}
+
+.boot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px);
+  pointer-events: none;
 }
 
 .boot.leaving {
-  pointer-events: none;
-  animation: bootOut 0.64s var(--ease) forwards;
+  animation: bootOut 0.62s var(--ease) both;
+}
+
+@keyframes bootOut {
+  to {
+    opacity: 0;
+    transform: scale(1.015);
+  }
 }
 
 .boot-scan {
@@ -44,108 +57,131 @@
   left: 0;
   right: 0;
   top: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-  opacity: 0.6;
-  animation: bootScan 3.6s linear infinite;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  opacity: 0.5;
+  animation: bootScan 5.5s linear infinite;
+}
+
+@keyframes bootScan {
+  from {
+    top: 0;
+  }
+  to {
+    top: 100%;
+  }
 }
 
 .boot-inner {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  width: min(720px, 100%);
-  text-align: center;
+  align-items: flex-start;
+  gap: 15px;
+  width: min(560px, 100%);
+  padding: 28px 28px 24px;
+  border: 1px solid var(--line-2);
+  background: rgba(9, 9, 9, 0.88);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+}
+
+.boot-inner::before,
+.boot-inner::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--ink);
+  pointer-events: none;
+}
+
+.boot-inner::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.boot-inner::after {
+  right: -1px;
+  bottom: -1px;
+  border-top: 0;
+  border-left: 0;
 }
 
 .boot-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.26em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
 .boot-kicker i {
   font-style: normal;
-  color: var(--magenta);
+  color: var(--faint);
 }
 
 .boot-logo {
-  position: relative;
-  margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(42px, 10vw, 96px);
-  line-height: 0.95;
+  font-size: clamp(38px, 9vw, 68px);
+  font-weight: 700;
+  line-height: 0.92;
   letter-spacing: 0.04em;
-  color: #f4fcff;
-  text-shadow: 0 0 30px rgba(0, 234, 255, 0.55), 0 0 90px rgba(255, 43, 214, 0.28);
-  animation: logoFlicker 7s linear infinite;
+  color: var(--ink);
 }
 
 .boot-logo span {
-  color: var(--magenta);
-  text-shadow: 0 0 24px rgba(255, 43, 214, 0.8);
-}
-
-.boot-logo::before,
-.boot-logo::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.boot-logo::before {
-  color: var(--magenta);
-  opacity: 0.5;
-  clip-path: inset(12% 0 64% 0);
-  transform: translate(-3px, -2px);
-  animation: glitchA 3.8s steps(1) infinite;
-}
-
-.boot-logo::after {
-  color: var(--cyan);
-  opacity: 0.5;
-  clip-path: inset(64% 0 8% 0);
-  transform: translate(3px, 2px);
-  animation: glitchB 3.1s steps(1) infinite;
+  padding: 0 2px;
+  font-weight: 500;
+  color: var(--faint);
 }
 
 .boot-tag {
-  font-family: var(--font-mono);
-  font-size: clamp(9.5px, 1.8vw, 12.5px);
-  letter-spacing: 0.28em;
-  color: var(--cyan);
-  opacity: 0.86;
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: 0.16em;
+  color: var(--muted);
 }
 
 .boot-term {
-  width: min(580px, 100%);
-  padding: 18px 20px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.95;
-  text-align: left;
-  color: #c7e9f5;
-  background: rgba(8, 12, 28, 0.74);
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--cyan);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .boot-line {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 10.5px;
+  color: var(--text);
   opacity: 0;
-  animation: bootLine 0.45s var(--ease) forwards;
+  animation: bootLine 0.35s var(--ease) forwards;
+}
+
+@keyframes bootLine {
+  to {
+    opacity: 1;
+  }
+}
+
+.boot-line.warn {
+  color: var(--text);
 }
 
 .boot-caret {
-  color: var(--magenta);
+  flex: 0 0 auto;
+  color: var(--faint);
 }
 
 .boot-text {
@@ -154,118 +190,89 @@
 
 .boot-dots {
   flex: 1;
-  min-width: 12px;
-  border-bottom: 1px dotted rgba(142, 164, 199, 0.4);
-  transform: translateY(-4px);
+  min-width: 10px;
+  border-bottom: 1px dotted var(--faint);
+  opacity: 0.6;
+  transform: translateY(-3px);
 }
 
 .boot-ok {
-  flex-shrink: 0;
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  color: var(--lime);
-}
-
-.boot-line.warn .boot-text {
-  color: var(--amber);
+  flex: 0 0 auto;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
 }
 
 .boot-line.warn .boot-ok {
-  color: var(--red);
+  color: var(--warn);
 }
 
 .boot-btn {
-  --accent: var(--cyan);
-  margin-top: 6px;
-  padding: 15px 34px;
-  font-size: 15px;
-  background: linear-gradient(180deg, rgba(0, 234, 255, 0.28), rgba(0, 234, 255, 0.08));
-  text-shadow: 0 0 14px rgba(0, 234, 255, 0.6);
-  animation: bootBtnPulse 2.2s ease-in-out infinite;
+  align-self: flex-start;
+  height: 42px;
+  margin-top: 2px;
+  padding: 0 20px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+.boot-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
 }
 
 .boot-hint {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  color: #5b6f96;
-}
-
-@keyframes bootIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes bootOut {
-  0% { opacity: 1; transform: scale(1); filter: brightness(1); clip-path: inset(0 0 0 0); }
-  55% { opacity: 1; transform: scale(1.02); filter: brightness(2.2); clip-path: inset(0 0 0 0); }
-  100% { opacity: 0; transform: scale(1.12, 0.015); filter: brightness(3.2); clip-path: inset(49% 0 49% 0); }
-}
-
-@keyframes bootLine {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes bootBtnPulse {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(1.22); }
-}
-
-@keyframes bootScan {
-  from { top: 0; }
-  to { top: 100%; }
-}
-
-@keyframes logoFlicker {
-  0%, 91%, 94%, 100% { opacity: 1; }
-  92% { opacity: 0.72; }
-  93% { opacity: 1; }
-  93.5% { opacity: 0.85; }
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
 }
 
 /* ------------------------------------------------------------------ */
-/*  OFFLINE REPORT MODAL                                               */
+/*  OFFLINE MODAL                                                       */
 /* ------------------------------------------------------------------ */
 
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 90;
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(2, 4, 10, 0.74);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: fadeIn 0.25s ease both;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.22s ease both;
 }
 
 .modal {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  width: min(540px, 100%);
-  padding: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 50, 0.98), rgba(7, 11, 26, 0.99));
-  animation: modalIn 0.42s var(--ease-out) both;
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(18, 18, 18, 0.99), rgba(9, 9, 9, 0.99));
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+  animation: modalIn 0.35s var(--ease) both;
 }
 
 .modal-inner {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 22px 26px 24px;
+  gap: 12px;
+  padding: 22px 24px 24px;
 }
 
 .modal-title {
-  position: relative;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(20px, 4vw, 27px);
+  font-size: clamp(21px, 4.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.05;
   letter-spacing: 0.05em;
-  color: #f2fbff;
-  text-shadow: 0 0 24px rgba(0, 234, 255, 0.35);
+  text-transform: uppercase;
+  color: var(--ink);
 }
 
 .offline-span {
@@ -273,22 +280,22 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
 }
 
 .offline-span b {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 22px;
+  font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--cyan);
+  color: var(--ink);
 }
 
 .offline-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
 }
 
 .offline-cell {
@@ -296,130 +303,150 @@
   flex-direction: column;
   gap: 5px;
   padding: 12px 14px;
-  border: 1px solid var(--line);
-  background: rgba(0, 234, 255, 0.04);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.offline-cell:nth-child(odd) {
+  border-left: 0;
+}
+
+.offline-cell:nth-child(-n + 2) {
+  border-top: 0;
 }
 
 .offline-cell small {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.18em;
+  font-size: 8px;
+  letter-spacing: 0.16em;
   color: var(--muted);
 }
 
 .offline-cell b {
-  font-family: var(--font-display);
-  font-size: 20px;
-  letter-spacing: 0.02em;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
 }
 
-.offline-cell b.good { color: var(--lime); }
-.offline-cell b.bad { color: var(--red); }
-
 .modal-note {
-  font-size: 14.5px;
+  font-size: 10px;
+  line-height: 1.6;
   color: var(--muted);
-  line-height: 1.5;
 }
 
 .modal-btn {
-  align-self: flex-start;
-  margin-top: 4px;
+  width: 100%;
+  height: 42px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #0a0a0a;
+  font-weight: 600;
 }
 
-.modal-btn svg {
-  transition: transform 0.25s var(--ease);
+.modal-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
 }
 
-.modal-btn:hover svg {
-  transform: translateX(4px);
-}
-
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(16px) scale(0.97); }
-  to { opacity: 1; transform: none; }
+.modal-btn .btn-label {
+  justify-content: center;
 }
 
 /* ------------------------------------------------------------------ */
-/*  TOASTS                                                             */
+/*  TOASTS                                                              */
 /* ------------------------------------------------------------------ */
 
 .toast-host {
   position: fixed;
   left: 50%;
-  bottom: 28px;
-  z-index: 90;
+  bottom: 26px;
+  z-index: 95;
+  display: flex;
+  justify-content: center;
   width: max-content;
-  max-width: calc(100vw - 28px);
-  transform: translateX(-50%);
+  max-width: calc(100vw - 24px);
   pointer-events: none;
+  transform: translateX(-50%);
 }
 
 .toast {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 18px 11px 12px;
-  font-family: var(--font-ui);
-  font-weight: 600;
-  font-size: 14.5px;
-  letter-spacing: 0.02em;
-  color: var(--text);
+  padding: 9px 14px;
   border: 1px solid var(--line-2);
-  background: rgba(10, 15, 34, 0.97);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-  animation: toastIn 0.3s var(--ease-out) both;
+  background: rgba(10, 10, 10, 0.96);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  animation: cardIn 0.25s var(--ease) both;
 }
 
 .toast-mark {
-  flex-shrink: 0;
   display: grid;
+  flex: 0 0 auto;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  padding-top: 5px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 800;
-  color: #06070f;
-  background: var(--amber);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  width: 18px;
+  height: 18px;
+  border: 1px solid currentColor;
+  font-size: 10px;
+  font-weight: 600;
 }
 
-.toast-warn { border-color: rgba(255, 176, 32, 0.55); }
-.toast-bad { border-color: rgba(255, 59, 92, 0.6); }
-.toast-bad .toast-mark { background: var(--red); }
-.toast-good { border-color: rgba(184, 255, 60, 0.55); }
-.toast-good .toast-mark { background: var(--lime); }
-.toast-info { border-color: rgba(0, 234, 255, 0.55); }
-.toast-info .toast-mark { background: var(--cyan); }
+.toast-bad {
+  border-left: 2px solid var(--bad);
+}
 
-@keyframes toastIn {
-  from { opacity: 0; transform: translateY(12px) scale(0.96); }
-  to { opacity: 1; transform: none; }
+.toast-bad .toast-mark {
+  color: var(--bad);
+}
+
+.toast-warn {
+  border-left: 2px solid var(--warn);
+}
+
+.toast-warn .toast-mark {
+  color: var(--warn);
+}
+
+.toast-good {
+  border-left: 2px solid var(--good);
+}
+
+.toast-good .toast-mark {
+  color: var(--good);
+}
+
+.toast-info {
+  border-left: 2px solid var(--line-3);
 }
 
 /* ------------------------------------------------------------------ */
-/*  INCOMING PROBE VIGNETTE                                            */
+/*  INCOMING PROBE VIGNETTE                                             */
 /* ------------------------------------------------------------------ */
 
 .threat-vignette {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 45;
   pointer-events: none;
   opacity: 0;
-  box-shadow: inset 0 0 140px 10px rgba(255, 59, 92, 0.5);
-  background: repeating-linear-gradient(0deg, rgba(255, 59, 92, 0.035) 0 1px, transparent 1px 4px);
   transition: opacity 0.5s ease;
 }
 
 .threat-vignette.on {
   opacity: 1;
-  animation: threatPulse 1.4s ease-in-out infinite;
+  animation: threatPulse 1.5s ease-in-out infinite;
 }
 
 @keyframes threatPulse {
-  0%, 100% { box-shadow: inset 0 0 130px 8px rgba(255, 59, 92, 0.42); }
-  50% { box-shadow: inset 0 0 200px 28px rgba(255, 59, 92, 0.72); }
+  0%,
+  100% {
+    box-shadow: inset 0 0 150px rgba(224, 140, 140, 0.17);
+  }
+  50% {
+    box-shadow: inset 0 0 90px rgba(224, 140, 140, 0.07);
+  }
 }

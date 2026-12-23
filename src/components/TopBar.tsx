@@ -1,16 +1,32 @@
+import { useEffect, useState } from 'react';
 import { initAudio, playSfx } from '../game/audio';
 import { fmtCompact, fmtCredits, fmtPct, getStats, repelChance } from '../game/stats';
 import { useGame } from '../game/store';
+import type { ViewId } from '../game/types';
 import { useUi } from '../state/uiStore';
 import { Icon } from './Icon';
 
+const TABS: { id: ViewId; num: string; label: string }[] = [
+  { id: 'grid', num: '01', label: 'UNIT MAP' },
+  { id: 'rig', num: '02', label: 'RIG' },
+  { id: 'software', num: '03', label: 'SOFTWARE' },
+  { id: 'defense', num: '04', label: 'DEFENSE' },
+];
+
 export function TopBar() {
   const st = useGame((s) => s.state);
+  const view = useUi((s) => s.view);
   const setView = useUi((s) => s.setView);
   const muted = useUi((s) => s.muted);
   const toggleMute = useUi((s) => s.toggleMute);
   const feedOpen = useUi((s) => s.feedOpen);
   const toggleFeed = useUi((s) => s.toggleFeed);
+  const [clock, setClock] = useState(() => new Date().toISOString().slice(11, 19));
+
+  useEffect(() => {
+    const id = window.setInterval(() => setClock(new Date().toISOString().slice(11, 19)), 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const stats = getStats(st.hardware, st.software);
   const heat = Math.min(100, Math.round(st.heat));
@@ -19,76 +35,87 @@ export function TopBar() {
   const probeOdds = incoming ? repelChance(stats.defense, incoming.power) : 0;
   const slots = Array.from({ length: stats.slots }, (_, i) => i < st.ops.length);
 
+  const go = (next: ViewId) => {
+    initAudio();
+    playSfx('click');
+    setView(next);
+  };
+
   return (
     <header className="topbar">
       <button
         type="button"
         className="brand"
-        onClick={() => {
-          initAudio();
-          playSfx('click');
-          setView('grid');
-        }}
-        aria-label="ZEROTRACE — go to grid"
+        onClick={() => go('grid')}
+        aria-label="ZEROTRACE — go to unit map"
       >
         <span className="brand-mark" aria-hidden="true">
-          Z<span>//</span>T
+          Z
         </span>
         <span className="brand-text">
-          <b className="glitch" data-text="ZEROTRACE">
+          <b>
             ZERO<span>//</span>TRACE
           </b>
-          <small>IDLE NETWAR</small>
+          <small>IDLE NETWAR · v0.1</small>
         </span>
       </button>
 
-      <div className="hud">
-        <div className="hud-chip credits corners">
-          <span className="hud-ico">
-            <Icon name="coin" size={18} />
-          </span>
-          <span className="hud-body">
-            <small>CREDITS</small>
-            <b className="hud-value">{fmtCredits(st.credits)}</b>
-          </span>
-          <span className="hud-sub">+{fmtCompact(stats.cps, 1)}/s</span>
+      <nav className="top-tabs" aria-label="Views">
+        {TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={`top-tab ${view === tab.id ? 'on' : ''}`}
+            onClick={() => go(tab.id)}
+            aria-current={view === tab.id ? 'page' : undefined}
+          >
+            <i>{tab.num}</i>
+            {tab.label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="top-meta" aria-hidden="true">
+        <span>
+          <i className="meta-dot" /> SIM NET
+        </span>
+        <span>10.42.0.0/24</span>
+        <span className="top-clock">{clock} UTC</span>
+      </div>
+
+      <div className="hud-strip">
+        <div className="hud-cell credits">
+          <small>CREDITS</small>
+          <b>{fmtCredits(st.credits)}</b>
+          <em className="hud-sub">+{fmtCompact(stats.cps, 1)}/s</em>
         </div>
 
-        <div className="hud-chip data corners">
-          <span className="hud-ico">
-            <Icon name="data" size={18} />
-          </span>
-          <span className="hud-body">
-            <small>DATA</small>
-            <b className="hud-value">{fmtCompact(st.data, 1)}</b>
-          </span>
-          <span className="hud-sub">research</span>
+        <div className="hud-cell data">
+          <small>DATA</small>
+          <b>{fmtCompact(st.data, 1)}</b>
+          <em className="hud-sub">RESEARCH</em>
         </div>
 
         <button
           type="button"
-          className={`hud-chip hud-heat corners heat-${heatCls} ${heat >= 75 ? 'pulse' : ''}`}
-          onClick={() => setView('defense')}
+          className={`hud-cell heat heat-${heatCls}`}
+          onClick={() => go('defense')}
           aria-label={`Heat ${heat} percent — open defense`}
         >
-          <span className="hud-body">
-            <small>
-              HEAT <em>{heat}%</em>
-            </small>
-            <span className="heat-mini">
-              <i style={{ width: `${heat}%` }} />
-            </span>
+          <small>
+            HEAT <em>{heat}%</em>
+          </small>
+          <span className="heat-mini" aria-hidden="true">
+            <i style={{ width: `${heat}%` }} />
           </span>
         </button>
 
-        <div className="hud-chip ram corners">
-          <span className="hud-body">
-            <small>RAM</small>
-            <b className="hud-value">
-              {st.ops.length}
-              <span>/{stats.slots}</span>
-            </b>
-          </span>
+        <div className="hud-cell ram">
+          <small>RAM</small>
+          <b>
+            {st.ops.length}
+            <span>/{stats.slots}</span>
+          </b>
           <span className="hud-pips" aria-hidden="true">
             {slots.map((on, i) => (
               <i key={i} className={on ? 'on' : ''} />
@@ -100,14 +127,12 @@ export function TopBar() {
           <button
             type="button"
             className="hud-alert"
-            onClick={() => {
-              playSfx('click');
-              setView('defense');
-            }}
+            onClick={() => go('defense')}
+            aria-label={`Incoming probe from ${incoming.attacker}, ${fmtPct(probeOdds)} repel odds — open defense`}
           >
-            <Icon name="warning" size={15} />
-            <span>PROBE INBOUND</span>
-            <b>{fmtPct(probeOdds)} REPEL</b>
+            <i className="blink-dot red" aria-hidden="true" />
+            <span>PROBE</span>
+            <b>{fmtPct(probeOdds)}</b>
           </button>
         )}
       </div>
@@ -115,7 +140,7 @@ export function TopBar() {
       <div className="top-actions">
         <button
           type="button"
-          className="icon-btn feed-btn"
+          className={`icon-btn feed-btn ${feedOpen ? 'on' : ''}`}
           onClick={() => {
             initAudio();
             playSfx('click');
@@ -124,7 +149,7 @@ export function TopBar() {
           aria-label="Toggle signal feed"
           aria-pressed={feedOpen}
         >
-          <Icon name="feed" size={18} />
+          <Icon name="feed" size={16} />
         </button>
         <button
           type="button"
@@ -135,8 +160,9 @@ export function TopBar() {
             playSfx('click');
           }}
           aria-label={muted ? 'Unmute sound' : 'Mute sound'}
+          aria-pressed={muted}
         >
-          <Icon name={muted ? 'mute' : 'sound'} size={18} />
+          <Icon name={muted ? 'mute' : 'sound'} size={16} />
         </button>
       </div>
     </header>

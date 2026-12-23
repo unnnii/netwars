@@ -1,11 +1,12 @@
 # ZEROTRACE // Idle Netwar
 
-**A cyberpunk idle hacking game for the browser** — inspired by *Idle CPU*, *Grey Hack* and Roblox hacking sims.
-Your rig prints credits while you're gone, you turn them into silicon and exploits, then breach other
-runners' vaults for loot while their probes try to breach yours.
+**A monochrome, terminal-flavoured idle hacking game for the browser** — inspired by *Idle CPU*, *Grey Hack*
+and Roblox hacking sims. Your rig prints credits while you're gone, you turn them into silicon and exploits,
+then breach other runners' vaults for loot while their probes try to breach yours.
 
 Web prototype first, mobile later: the simulation is a pure TypeScript engine with no DOM dependencies,
-and the UI is a fluid, mobile-first React app with a simulated multiplayer grid. No backend required.
+and the UI is a minimal, instrument-panel React app — black canvas, hairline rules, mono data type and a
+simulated multiplayer grid. No backend required.
 
 ![ZEROTRACE — The Grid](docs/screenshots/grid.jpg)
 
@@ -19,16 +20,24 @@ and the UI is a fluid, mobile-first React app with a simulated multiplayer grid.
 | --- | --- |
 | ![Defense view](docs/screenshots/defense.jpg) | <img src="docs/screenshots/mobile-grid.jpg" alt="ZEROTRACE on a phone" width="240"> |
 
+| Runners dock | Signal feed |
+| --- | --- |
+| ![Runners dock](docs/screenshots/runners.jpg) | ![Signal feed drawer](docs/screenshots/feed.jpg) |
+
 ## Highlights
 
 - **One idle loop, two economies.** Compute mints **credits** every second (online or offline); **data** comes
   from successful intrusions and repelled probes, and unlocks software upgrades.
 - **ScanLAN live topology map.** The Grid is an interactive subnet map: a central *YOUR RIG* core, nine
-  runner nodes around it with animated breach / rebuild / hostile links, a sweeping radar, and clickable
-  **incoming-probe nodes** that jump straight to Defense. Click any node to open its target dossier and breach.
-- **Grey Hack-flavoured desktop.** Panels are styled as OS windows (`SCANLAN.EXE`, `TASKS.EXE`, `CPU.SYS`,
-  `ICE.SYS`, `THERMAL.SYS`, `NETMON.EXE`, `AUTH.LOG`…), while the nav rail, top-bar and live `SIGNAL FEED`
-  terminal stay part of the shell.
+  runner nodes around it with animated breach / rebuild / probe links, a slow sweep, filter chips
+  (`ALL / OPEN / ACTIVE / REBUILD`) and a zoom stack. Click any node to open its floating target dossier and
+  breach; red diamond **incoming-probe nodes** jump straight to Defense.
+- **Surveillance-terminal design.** One monochrome system on `#070707`: bracket-cornered panels with hairline
+  rules, uppercase display type (Archivo) and mono data type (IBM Plex Mono), colour reserved for state
+  (good / warn / bad / heat). No OS-window chrome — every panel is a flat instrument readout
+  (`CPU.SYS`, `ICE.SYS`, `THERMAL.SYS`, `NETMON.EXE`, `AUTH.LOG`…).
+- **Bottom dock + signal feed.** The map's lower dock holds **OPERATIONS**, **RUNNERS** and **BRIEF** cards in a
+  horizontal strip; the full `SIGNAL.STREAM` terminal slides in as an overlay drawer from any view.
 - **Idle-friendly by design.** Autosave every 4 seconds, offline catch-up at 65% for up to 8 hours, in-flight
   intrusions resolve while away, and returning players get a `SESSION.LOG` offline report.
 - **Simulated multiplayer.** Nine AI runners with handles, archetypes, regions and sigils rotate on the subnet
@@ -36,8 +45,8 @@ and the UI is a fluid, mobile-first React app with a simulated multiplayer grid.
 - **Heat & trace risk.** Every intrusion adds heat; a hot rig draws probes faster, and hitting 100% heat
   triggers a trace that seizes 10% of your credits.
 - **Synthesised audio.** A tiny WebAudio SFX kit (no audio files) with a mute toggle in the top bar.
-- **Responsive.** Desktop side terminal, tablet layout and a phone layout with a bottom nav, drawer feed and
-  a full-width scan map.
+- **Responsive.** Full-bleed desktop map with a floating dossier, a compact tablet layout and a phone layout
+  with a wrapped HUD, bottom nav, touch-simplified node labels and a full-width feed drawer.
 
 ## Run it
 
@@ -53,10 +62,11 @@ npm run preview    # serve the production build → http://localhost:4173
 ## How to play
 
 1. **The Grid** — scan the map, click a runner node, read its dossier (ICE, vault, data, breach odds, operation
-   time) and hit **BREACH**. Intrusions run in the background on their own; watch them in `TASKS.EXE` and abort
-   any that look doomed. A successful hack drains the vault and puts the target's ICE into rebuild cooldown;
-   a failed attempt burns 11 base heat and the target cools down for a shorter time. Red rim nodes are
-   **incoming probes** — click one to jump to Defense.
+   time) and hit **BREACH VAULT**. Intrusions run in the background on their own; watch them in the
+   **OPERATIONS** dock tab and abort any that look doomed. A successful hack drains the vault and puts the
+   target's ICE into rebuild cooldown; a failed attempt burns 11 base heat and the target cools down for a
+   shorter time. Red diamond nodes are **incoming probes** — click one to jump to Defense. The **RUNNERS** tab
+   lists every target and the **BRIEF** tab holds the onboarding checklist and field manual.
 2. **Rig** — spend credits on hardware:
    **Lattice Core** (idle credits/sec), **Memory Spire** (RAM slots = concurrent intrusions),
    **Blackwall** (defense) and **Cryo Loop** (lower heat per hack + faster passive bleed).
@@ -99,10 +109,11 @@ src/
     store.ts       Zustand store — the only place the engine is wired to the UI
     audio.ts       oscillator SFX, unlocked on first gesture
   state/uiStore.ts view, boot, feed drawer, mute, offline report, toasts
-  components/      BootScreen, TopBar, NavRail, Terminal, GridView (ScanLAN map + dossier),
+  components/      BootScreen, TopBar, NavRail, Terminal, GridView (ScanLAN map + dossier + dock),
                    RigView, SoftwareView, DefenseView, OfflineModal, ToastHost, Icon,
-                   ui primitives (Win / WinBar OS-window chrome, ViewHead, Sigil, …)
-  styles/          base tokens, windows.css (OS chrome), shell, overlays, per-view, responsive
+                   ui primitives (ViewHead, Panel / PanelHead, Sigil, SegBar, MiniStat)
+  styles/          base (tokens, panels, buttons), shell (topbar, rail, feed drawer),
+                   views-grid, views-rig, views-defense, overlays, responsive
 docs/screenshots/  README screenshots
 ```
 
@@ -114,7 +125,8 @@ docs/screenshots/  README screenshots
   becomes other players' snapshots and PvP operations resolve server-side. Targets already carry everything a
   defending player needs (handle, sigil, hue, defense, vault, data).
 - **Mobile (Android / iOS).** Logic and styling are pure web, so wrap `dist/` with Capacitor (or similar).
-  Viewport meta, `100dvh` layout, safe-area inset, bottom nav and touch-friendly controls are already in place.
+  Viewport meta, `100dvh` layout, safe-area inset, bottom nav, clamped HUD strip and touch-friendly controls
+  are already in place.
 - **Persistence.** Save key `zerotrace.save.v1`, `version: 1` with validation on load; saves run every 4s and
   when the tab is hidden. Tuning lives in `engine.ts` constants and `content.ts` tier tables.
 - **No runtime dependencies beyond React + Zustand.** Animation is plain CSS and inline SVG, so the bundle

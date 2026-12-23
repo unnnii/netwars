@@ -4,9 +4,9 @@ import { clamp, fmtCompact, getStats, hackDuration, successChance } from '../gam
 import { useGame } from '../game/store';
 import type { SoftwareId } from '../game/types';
 import { Icon } from './Icon';
-import { ViewHead, WinBar } from './ui';
+import { PanelHead, ViewHead } from './ui';
 
-const SW_WIN: Record<SoftwareId, string> = {
+const SW_CODE: Record<SoftwareId, string> = {
   exploit: 'EXPLOIT.SO',
   aegis: 'AEGIS.SO',
   laundry: 'LAUNDRY.SO',
@@ -27,26 +27,26 @@ export function SoftwareView() {
   return (
     <div className="view sw-view">
       <ViewHead
-        eyebrow="// RESEARCH & PAYLOADS"
+        eyebrow="// RESEARCH & PAYLOADS · MODULE 03"
         title="SOFTWARE STACK"
         sub="Spend DATA lifted from other runners' vaults. Offense finds richer targets. Defense keeps your credits. Economy makes everything tick faster."
       >
         <div className="head-stats">
           <div className="mini-stat">
             <small>DATA BANK</small>
-            <b className="tone-data">{fmtCompact(st.data, 1)}</b>
+            <b>{fmtCompact(st.data, 1)}</b>
           </div>
           <div className="mini-stat">
             <small>ATTACK</small>
-            <b className="tone-mag">{stats.attack}</b>
+            <b>{stats.attack}</b>
           </div>
           <div className="mini-stat">
             <small>DEFENSE</small>
-            <b className="tone-good">{stats.defense}</b>
+            <b>{stats.defense}</b>
           </div>
           <div className="mini-stat">
             <small>IDLE BONUS</small>
-            <b className="tone-credit">+{ecoPct}%</b>
+            <b>+{ecoPct}%</b>
           </div>
         </div>
       </ViewHead>
@@ -65,8 +65,8 @@ export function SoftwareView() {
       </div>
 
       <p className="sw-footnote">
-        <Icon name="data" size={14} /> Data comes from successful breaches and repelled probes (+2 per repel). The
-        best data farms are the fortified runners — higher risk, much bigger payouts.
+        <Icon name="data" size={13} /> Data comes from successful breaches and repelled probes (+2 per repel). The best
+        data farms are the fortified runners — higher risk, much bigger payouts.
       </p>
     </div>
   );
@@ -112,77 +112,88 @@ function SoftwareCard({
 
   return (
     <article
-      className={`sw-card win panel ${affordable ? 'is-ready' : ''}`}
-      style={{ '--accent': def.accent, '--i': index } as CSSProperties}
+      className={`sw-card panel ${affordable ? 'is-ready' : ''}`}
+      style={{ '--i': index } as CSSProperties}
     >
-      <WinBar mini title={SW_WIN[id]} code={def.branch.toLowerCase()} />
+      <PanelHead
+        label={`BRANCH ${String(index + 1).padStart(2, '0')} // ${def.branch}`}
+        title={SW_CODE[id]}
+        right={
+          <span className={`tier-badge ${level >= max ? 'max' : ''}`}>
+            {String(level).padStart(2, '0')}/{String(max).padStart(2, '0')}
+          </span>
+        }
+      />
       <div className="sw-inner">
-      <header className="sw-head">
-        <div className="sw-icon">
-          <Icon name={def.icon} size={24} />
-        </div>
-        <div className="sw-title">
-          <span className="sw-branch">{def.branch}</span>
-          <h3>{def.name}</h3>
-        </div>
-        <div className="sw-level">
-          <small>TIER</small>
-          <b>
-            {level}
-            <span>/{max}</span>
-          </b>
-        </div>
-      </header>
+        <header className="sw-head">
+          <div className="sw-icon">
+            <Icon name={def.icon} size={21} />
+          </div>
+          <div className="sw-title">
+            <span className="sw-branch">{def.branch}</span>
+            <h3>{def.name}</h3>
+          </div>
+          <div className="sw-level">
+            <small>TIER</small>
+            <b>
+              {level}
+              <span>/{max}</span>
+            </b>
+          </div>
+        </header>
 
-      <p className="sw-tag">{def.tagline}</p>
+        <p className="sw-tag">{def.tagline}</p>
 
-      <div className="sw-installed">
-        <div>
-          <small>INSTALLED</small>
-          <b>{cur.name}</b>
+        <div className="sw-installed">
+          <div>
+            <small>INSTALLED</small>
+            <b>{cur.name}</b>
+          </div>
+          <span className={level > 0 ? 'has-bonus' : ''}>{swEffect(id, cur.value)}</span>
         </div>
-        <span className={level > 0 ? 'has-bonus' : ''}>{swEffect(id, cur.value)}</span>
-      </div>
 
-      <ol className="sw-ladder">
-        {def.tiers.slice(1).map((tier, idx) => {
-          const n = idx + 1;
-          const state = n <= level ? 'done' : n === level + 1 ? 'next' : 'locked';
-          return (
-            <li key={tier.name} className={`ladder-row ${state}`}>
-              <span className="ladder-num">{String(n).padStart(2, '0')}</span>
-              <span className="ladder-name">{tier.name}</span>
-              <span className="ladder-fx">{swEffect(id, tier.value)}</span>
-              <span className="ladder-mark">
-                {state === 'done' ? <Icon name="check" size={13} /> : state === 'next' ? `${tier.cost} ⬡` : ''}
+        <ol className="sw-ladder">
+          {def.tiers.slice(1).map((tier, idx) => {
+            const n = idx + 1;
+            const state = n <= level ? 'done' : n === level + 1 ? 'next' : 'locked';
+            return (
+              <li key={tier.name} className={`ladder-row ${state}`}>
+                <span className="ladder-num">{String(n).padStart(2, '0')}</span>
+                <span className="ladder-name">{tier.name}</span>
+                <span className="ladder-fx">{swEffect(id, tier.value)}</span>
+                <span className="ladder-mark">
+                  {state === 'done' ? <Icon name="check" size={12} /> : state === 'next' ? `${tier.cost} ⬡` : ''}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+
+        {next ? (
+          <>
+            <div className="sw-preview">
+              <small>NEXT TIER // SIMULATION</small>
+              <p>{preview}</p>
+            </div>
+            <button
+              type="button"
+              className={`btn buy-btn sw-buy ${affordable ? 'is-ready' : 'is-poor'}`}
+              onClick={onBuy}
+              aria-label={`Research ${next.name} for ${next.cost} data`}
+            >
+              <span className="btn-fill" style={{ width: `${pct}%` }} />
+              <span className="btn-label">
+                <Icon name="data" size={14} />
+                <span>RESEARCH</span>
+                <b>{next.cost} DATA</b>
               </span>
-            </li>
-          );
-        })}
-      </ol>
-
-      {next ? (
-        <>
-          <p className="sw-preview">{preview}</p>
-          <button
-            type="button"
-            className={`btn buy-btn sw-buy ${affordable ? 'is-ready' : 'is-poor'}`}
-            onClick={onBuy}
-            aria-label={`Research ${next.name} for ${next.cost} data`}
-          >
-            <span className="btn-fill" style={{ width: `${pct}%` }} />
-            <span className="btn-label">
-              <Icon name="data" size={15} />
-              RESEARCH
-              <b>{next.cost} DATA</b>
-            </span>
-          </button>
-        </>
-      ) : (
-        <div className="maxed-tag">
-          <Icon name="check" size={15} /> BRANCH MAXED
-        </div>
-      )}
+            </button>
+          </>
+        ) : (
+          <div className="maxed-tag">
+            <Icon name="check" size={14} /> BRANCH MAXED
+          </div>
+        )}
       </div>
     </article>
   );

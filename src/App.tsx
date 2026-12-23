@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { BootScreen } from './components/BootScreen';
 import { DefenseView } from './components/DefenseView';
 import { GridView } from './components/GridView';
@@ -33,6 +33,12 @@ export default function App() {
   const feedOpen = useUi((s) => s.feedOpen);
   const closeFeed = useUi((s) => s.closeFeed);
   const hasIncoming = useGame((s) => s.state.incoming.length > 0);
+  const mainRef = useRef<HTMLElement>(null);
+
+  // Each view starts at the top of its own scroll region.
+  useEffect(() => {
+    mainRef.current?.scrollTo(0, 0);
+  }, [view]);
 
   useEffect(() => {
     let hiddenAt: number | null = null;
@@ -106,17 +112,16 @@ export default function App() {
       <div className="app">
         <TopBar />
         <NavRail />
-        <main className="main">
+        <main className="main" ref={mainRef}>
           <div className="view-swap" key={view}>
             <CurrentView />
           </div>
         </main>
+        {feedOpen && <div className="feed-backdrop" onClick={closeFeed} />}
         <aside className={`terminal-col ${feedOpen ? 'open' : ''}`}>
           <Terminal />
         </aside>
       </div>
-
-      {feedOpen && <div className="feed-backdrop" onClick={closeFeed} />}
 
       <div className={`threat-vignette ${hasIncoming ? 'on' : ''}`} aria-hidden="true" />
 
