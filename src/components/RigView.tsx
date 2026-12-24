@@ -120,7 +120,7 @@ function HardwareCard({
   return (
     <article
       className={`hw-card panel ${affordable ? 'is-ready' : ''}`}
-      style={{ '--i': index } as CSSProperties}
+      style={{ '--i': index, '--accent': def.accent } as CSSProperties}
     >
       <PanelHead
         label={`MODULE ${String(index + 1).padStart(2, '0')} // ${def.role}`}

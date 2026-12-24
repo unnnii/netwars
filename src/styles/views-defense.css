@@ -48,22 +48,23 @@
 
 .ring-deco {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.11);
+  stroke: rgba(255, 177, 74, 0.3);
   stroke-width: 1;
   stroke-dasharray: 2 5;
 }
 
 .ring-track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.1);
+  stroke: rgba(255, 208, 158, 0.14);
   stroke-width: 2;
 }
 
 .ring-fill {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--cyan);
   stroke-width: 2.5;
   stroke-linecap: butt;
+  filter: drop-shadow(0 0 5px rgba(53, 214, 255, 0.7));
   transition: stroke-dashoffset 0.6s var(--ease);
 }
 
@@ -90,6 +91,7 @@
   font-weight: 700;
   line-height: 1;
   color: var(--ink);
+  text-shadow: 0 0 26px rgba(53, 214, 255, 0.5);
 }
 
 .ring-center span {
@@ -199,18 +201,18 @@
 
 .heat-chip.cool {
   color: var(--good);
-  border-color: rgba(166, 216, 173, 0.45);
+  border-color: rgba(98, 230, 180, 0.45);
 }
 
 .heat-chip.warm,
 .heat-chip.hot {
   color: var(--warn);
-  border-color: rgba(220, 184, 120, 0.5);
+  border-color: rgba(255, 177, 74, 0.5);
 }
 
 .heat-chip.critical {
   color: var(--bad);
-  border-color: rgba(224, 140, 140, 0.55);
+  border-color: rgba(255, 107, 107, 0.55);
 }
 
 .heat-big {
@@ -246,7 +248,7 @@
   position: relative;
   height: 8px;
   border: 1px solid var(--line-2);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 208, 158, 0.04);
 }
 
 .heat-fill {
@@ -254,7 +256,7 @@
   left: 0;
   top: 0;
   bottom: 0;
-  background: var(--ink);
+  background: var(--amber);
   transition: width 0.35s ease;
 }
 
@@ -276,7 +278,7 @@
   top: -4px;
   bottom: -4px;
   width: 1px;
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 208, 158, 0.65);
 }
 
 .heat-scale {
@@ -389,9 +391,10 @@
   width: 60px;
   height: 60px;
   overflow: hidden;
-  border: 1px solid var(--line-2);
+  border: 1px solid rgba(53, 214, 255, 0.4);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.06), transparent 70%);
+  background: radial-gradient(circle, rgba(53, 214, 255, 0.1), transparent 70%);
+  box-shadow: 0 0 18px rgba(53, 214, 255, 0.18);
 }
 
 .radar span {
@@ -400,7 +403,7 @@
   top: 50%;
   width: 100%;
   height: 1px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 208, 158, 0.1);
   transform: translate(-50%, -50%);
 }
 
@@ -412,7 +415,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(255, 255, 255, 0.28), transparent 70deg);
+  background: conic-gradient(from 0deg, rgba(53, 214, 255, 0.42), transparent 70deg);
   animation: sweepTurn 3.6s linear infinite;
 }
 
@@ -429,7 +432,7 @@
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-left: 2px solid var(--line-3);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 208, 158, 0.02);
   color: var(--text);
   animation: cardIn 0.3s var(--ease) backwards;
   animation-delay: calc(var(--i, 0) * 70ms);
@@ -502,7 +505,7 @@
 
 .probe-bar {
   height: 3px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 208, 158, 0.1);
 }
 
 .probe-bar span {

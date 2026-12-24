@@ -31,7 +31,7 @@ export const HARDWARE: Record<HardwareId, HardwareDef> = {
     role: 'COMPUTE',
     tagline: 'Neural compute die. Mines credits around the clock — even while you sleep.',
     unit: 'GHz',
-    accent: '#00eaff',
+    accent: '#ffb14a',
     icon: 'cpu',
     tiers: [
       { name: 'Lattice-2', cost: 0, value: 4, blurb: 'Two-node die. Stock silicon, honest work.' },
@@ -49,7 +49,7 @@ export const HARDWARE: Record<HardwareId, HardwareDef> = {
     role: 'CONCURRENCY',
     tagline: 'Every spire adds a RAM slot — one more intrusion running at the same time.',
     unit: 'slots',
-    accent: '#8b5cff',
+    accent: '#a184ff',
     icon: 'ram',
     tiers: [
       { name: 'Spire-2', cost: 0, value: 2, blurb: 'Two sticks of DDR-Neon. Two concurrent jobs.' },
@@ -67,7 +67,7 @@ export const HARDWARE: Record<HardwareId, HardwareDef> = {
     role: 'DEFENSE',
     tagline: 'Hardens your rig against probes from other runners. Repelled probes leak +2 data.',
     unit: 'DEF',
-    accent: '#b8ff3c',
+    accent: '#35d6ff',
     icon: 'shield',
     tiers: [
       { name: 'Blackwall-0', cost: 0, value: 10, blurb: 'A default config and a prayer.' },
@@ -85,7 +85,7 @@ export const HARDWARE: Record<HardwareId, HardwareDef> = {
     role: 'HEAT CONTROL',
     tagline: 'Cuts the heat every hack generates and bleeds heat faster between jobs.',
     unit: 'heat ×',
-    accent: '#ff2bd6',
+    accent: '#62e6b4',
     icon: 'cooler',
     tiers: [
       { name: 'Stock Fans', cost: 0, value: 1, decay: 0.9, blurb: 'Loud, cheap, barely keeping up.' },
@@ -130,7 +130,7 @@ export const SOFTWARE: Record<SoftwareId, SoftwareDef> = {
     name: 'EXPLOIT FOUNDRY',
     branch: 'OFFENSE',
     tagline: 'Sharper exploits raise your attack rating. Higher attack = richer targets on the grid.',
-    accent: '#ff2bd6',
+    accent: '#ff5ccf',
     icon: 'sword',
     tiers: [
       { name: 'Script Kit', cost: 0, value: 0, blurb: 'Stock scripts. Attack power is just your raw deck.' },
@@ -146,7 +146,7 @@ export const SOFTWARE: Record<SoftwareId, SoftwareDef> = {
     name: 'AEGIS SUITE',
     branch: 'DEFENSE',
     tagline: 'Active counter-intrusion software. Adds flat defense on top of your Blackwall.',
-    accent: '#b8ff3c',
+    accent: '#35d6ff',
     icon: 'shield',
     tiers: [
       { name: 'Not Installed', cost: 0, value: 0, blurb: 'Nothing running. Install a daemon to boost your firewall.' },
@@ -162,7 +162,7 @@ export const SOFTWARE: Record<SoftwareId, SoftwareDef> = {
     name: 'LAUNDROMAT',
     branch: 'ECONOMY',
     tagline: 'Layers of shell companies turn idle compute into clean, spendable credits.',
-    accent: '#ffb020',
+    accent: '#ffd166',
     icon: 'coin',
     tiers: [
       { name: 'Not Installed', cost: 0, value: 0, blurb: 'Your mining credits are dirty. Upgrade to clean them.' },

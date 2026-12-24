@@ -85,7 +85,7 @@
       'brand actions'
       'hud hud';
     height: auto;
-    background: rgba(8, 8, 8, 0.97);
+    background: rgba(20, 14, 9, 0.97);
   }
 
   .brand {
@@ -186,7 +186,7 @@
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--line);
     border-right: 0;
-    background: rgba(8, 8, 8, 0.98);
+    background: rgba(20, 14, 9, 0.98);
   }
 
   .rail-logo,
@@ -404,7 +404,7 @@
     padding: 14px 14px 16px;
     overflow: visible;
     border: 0;
-    background: #0a0a0a;
+    background: #150e08;
     box-shadow: none;
     animation: none;
   }
@@ -425,7 +425,7 @@
   .map-dock {
     height: auto;
     border-top: 0;
-    background: #080808;
+    background: #0b0806;
   }
 
   .dock-head {

@@ -22,6 +22,7 @@ interface Gauge {
   value: string;
   unit: string;
   pct: number;
+  accent: 'amber' | 'cyan' | 'violet' | 'aqua' | 'magenta';
   tone?: '' | 'good' | 'warn' | 'bad';
   hint: string;
   foot: string;
@@ -59,6 +60,7 @@ export function HomeView() {
       value: fmtRate(tm.compute),
       unit: '¢/s',
       pct: logGauge(tm.compute, TELEMETRY_PEAK.compute),
+      accent: 'amber',
       hint: 'IDLE YIELD',
       foot: `×${stats.economyMult.toFixed(2)} LAUNDROMAT`,
     },
@@ -69,6 +71,7 @@ export function HomeView() {
       value: tm.clockGHz.toFixed(1),
       unit: 'GHz',
       pct: logGauge(tm.clockGHz, TELEMETRY_PEAK.clockGHz),
+      accent: 'cyan',
       hint: cpu.name.toUpperCase(),
       foot: `TIER ${st.hardware.cpu}/${MAX_HW_LEVEL.cpu} · LATTICE CORE`,
     },
@@ -79,6 +82,7 @@ export function HomeView() {
       value: String(tm.defenseLevel),
       unit: 'DEF',
       pct: logGauge(tm.defenseLevel, TELEMETRY_PEAK.defenseLevel),
+      accent: 'violet',
       hint: `BLACKWALL ${fw.value} + AEGIS ${aegis.value}`,
       foot: `ICE TIER ${st.hardware.firewall}/${MAX_HW_LEVEL.firewall}`,
     },
@@ -89,6 +93,7 @@ export function HomeView() {
       value: tm.thermalPower.toFixed(1),
       unit: 'W',
       pct: heat / 100,
+      accent: 'aqua',
       tone: heatTone,
       hint: `HEAT LOAD ${heat}%`,
       foot: `${cooler.name.toUpperCase()} · BLEED ${stats.heatDecay.toFixed(1)}/s`,
@@ -100,6 +105,7 @@ export function HomeView() {
       value: String(tm.powerDraw),
       unit: 'W',
       pct: logGauge(tm.powerDraw, TELEMETRY_PEAK.powerDraw),
+      accent: 'magenta',
       hint: `${stats.slots} RAM SLOTS · ${st.ops.length}/${stats.slots} ACTIVE`,
       foot: st.incoming.length > 0 ? 'PROBE ON THE WIRE' : 'NO INCOMING PROBES',
     },
@@ -134,7 +140,11 @@ export function HomeView() {
 
       <div className="tm-grid" role="group" aria-label="Rig telemetry">
         {gauges.map((g, i) => (
-          <article key={g.code} className="tm-tile panel" style={{ '--i': i } as CSSProperties}>
+          <article
+            key={g.code}
+            className={`tm-tile panel tm-${g.accent}${g.tone ? ` tm-tone-${g.tone}` : ''}`}
+            style={{ '--i': i } as CSSProperties}
+          >
             <header className="tm-head">
               <span className="panel-label">{g.code}</span>
               <span className="tm-ico">
@@ -183,6 +193,7 @@ export function HomeView() {
                   key={id}
                   type="button"
                   className="sub-row"
+                  style={{ '--accent': def.accent } as CSSProperties}
                   onClick={() => go('rig')}
                   aria-label={`${def.name} — ${tier.name}, tier ${level} of ${max}. Open rig hardware.`}
                 >
@@ -228,19 +239,19 @@ export function HomeView() {
             </p>
 
             <div className="home-quick">
-              <button type="button" className="btn home-quick-btn" onClick={() => go('rig')}>
+              <button type="button" className="btn home-quick-btn acc-amber" onClick={() => go('rig')}>
                 <span className="btn-label">
                   <Icon name="cpu" size={14} />
                   <span>RIG</span>
                 </span>
               </button>
-              <button type="button" className="btn home-quick-btn" onClick={() => go('software')}>
+              <button type="button" className="btn home-quick-btn acc-magenta" onClick={() => go('software')}>
                 <span className="btn-label">
                   <Icon name="code" size={14} />
                   <span>SOFTWARE</span>
                 </span>
               </button>
-              <button type="button" className="btn home-quick-btn" onClick={() => go('defense')}>
+              <button type="button" className="btn home-quick-btn acc-cyan" onClick={() => go('defense')}>
                 <span className="btn-label">
                   <Icon name="shield" size={14} />
                   <span>DEFENSE</span>

@@ -14,13 +14,43 @@
 }
 
 .hw-card {
+  --accent: var(--amber);
   animation: cardIn 0.4s var(--ease) backwards;
   animation-delay: calc(var(--i, 0) * 55ms);
-  transition: border-color 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .hw-card.is-ready {
-  border-color: var(--line-2);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.hw-card .tier-badge.max,
+.sw-card .tier-badge.max {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.hw-card .btn .btn-fill,
+.sw-card .btn .btn-fill {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.hw-card .btn.is-ready:hover:not(:disabled),
+.sw-card .btn.is-ready:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #150e08;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.hw-card .btn.is-ready:hover:not(:disabled) .btn-label b,
+.hw-card .btn.is-ready:hover:not(:disabled) .btn-label small,
+.sw-card .btn.is-ready:hover:not(:disabled) .btn-label b,
+.sw-card .btn.is-ready:hover:not(:disabled) .btn-label small {
+  color: #150e08;
 }
 
 .hw-inner {
@@ -43,9 +73,10 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid var(--line-2);
-  background: #0d0d0d;
-  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 11%, #171009);
+  color: var(--accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .hw-title,
@@ -62,7 +93,8 @@
   font-size: 8px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
+  opacity: 0.9;
 }
 
 .hw-title h3 {
@@ -155,7 +187,7 @@
 }
 
 .hw-slot.next {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 208, 158, 0.04);
 }
 
 .hw-arrow {
@@ -174,15 +206,16 @@
 .hw-pips i {
   flex: 1;
   height: 3px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 208, 158, 0.1);
 }
 
 .hw-pips i.on {
-  background: var(--ink);
+  background: var(--accent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 .hw-pips i.next {
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 208, 158, 0.4);
 }
 
 .hw-blurb {
@@ -237,15 +270,19 @@
 }
 
 .sw-card {
+  --accent: var(--amber);
   display: flex;
   flex-direction: column;
   animation: cardIn 0.4s var(--ease) backwards;
   animation-delay: calc(var(--i, 0) * 55ms);
-  transition: border-color 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .sw-card.is-ready {
-  border-color: var(--line-2);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .sw-inner {
@@ -290,7 +327,7 @@
   gap: 10px;
   padding: 8px 10px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 208, 158, 0.02);
 }
 
 .sw-installed div {
@@ -329,8 +366,8 @@
 }
 
 .sw-installed > span.has-bonus {
-  border-color: var(--line-2);
-  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--accent);
 }
 
 .sw-ladder {
@@ -402,8 +439,13 @@
   margin: 0 -6px;
   padding-right: 8px;
   padding-left: 8px;
-  border-left: 2px solid var(--ink);
-  background: rgba(255, 255, 255, 0.045);
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 13%, transparent),
+    color-mix(in srgb, var(--accent) 3%, transparent) 70%,
+    transparent
+  );
 }
 
 .ladder-row.next .ladder-num,
@@ -422,7 +464,7 @@
   gap: 4px;
   padding: 8px 10px;
   border-left: 2px solid var(--line-2);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 208, 158, 0.02);
 }
 
 .sw-preview small {

@@ -113,7 +113,7 @@ function SoftwareCard({
   return (
     <article
       className={`sw-card panel ${affordable ? 'is-ready' : ''}`}
-      style={{ '--i': index } as CSSProperties}
+      style={{ '--i': index, '--accent': def.accent } as CSSProperties}
     >
       <PanelHead
         label={`BRANCH ${String(index + 1).padStart(2, '0')} // ${def.branch}`}
