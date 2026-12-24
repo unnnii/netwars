@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { HARDWARE, MAX_HW_LEVEL, MAX_SW_LEVEL, SOFTWARE } from '../game/content';
 import {
   clamp,
@@ -12,7 +11,7 @@ import {
 import { useGame } from '../game/store';
 import type { Incoming, LogEntry } from '../game/types';
 import { Icon } from './Icon';
-import { Panel, Sigil, ViewHead } from './ui';
+import { Bar, Sigil, StatStrip, ViewHead } from './ui';
 
 const RING_R = 92;
 const RING_C = 2 * Math.PI * RING_R;
@@ -49,46 +48,39 @@ export function DefenseView() {
   const deterrence = repelChance(stats.defense, stats.threatBase);
   const firewallTier = HARDWARE.firewall.tiers[st.hardware.firewall];
   const aegisTier = SOFTWARE.aegis.tiers[st.software.aegis];
-  const nextFw = st.hardware.firewall < MAX_HW_LEVEL.firewall ? HARDWARE.firewall.tiers[st.hardware.firewall + 1] : null;
-  const nextAegis = st.software.aegis < MAX_SW_LEVEL.aegis ? SOFTWARE.aegis.tiers[st.software.aegis + 1] : null;
+  const nextFw =
+    st.hardware.firewall < MAX_HW_LEVEL.firewall
+      ? HARDWARE.firewall.tiers[st.hardware.firewall + 1]
+      : null;
+  const nextAegis =
+    st.software.aegis < MAX_SW_LEVEL.aegis ? SOFTWARE.aegis.tiers[st.software.aegis + 1] : null;
   const securityLogs = st.log.filter((l) => l.channel === 'intrusion').slice(-6).reverse();
   const nextSweep = Math.max(0, st.nextAttackAt - st.clock);
 
   return (
     <div className="view defense-view">
       <ViewHead
-        eyebrow="// ACTIVE COUNTERMEASURES · MODULE 05"
-        title="DEFENSE GRID"
-        sub="The grid probes back. Repel intruders for data, keep your credits cool, and never let heat hit 100%."
-      >
-        <div className="head-stats">
-          <div className="mini-stat">
-            <small>ICE RATING</small>
-            <b>{stats.defense}</b>
-          </div>
-          <div className="mini-stat">
-            <small>DETERRENCE</small>
-            <b>{fmtPct(deterrence)}</b>
-          </div>
-          <div className="mini-stat">
-            <small>REPELLED</small>
-            <b>{st.stats.intrusionsRepelled}</b>
-          </div>
-          <div className="mini-stat">
-            <small>BREACHED</small>
-            <b className={st.stats.breaches > 0 ? 'tone-bad' : ''}>{st.stats.breaches}</b>
-          </div>
-        </div>
-      </ViewHead>
+        label="DEFENSE"
+        meta={st.incoming.length > 0 ? 'PROBE INBOUND' : `NEXT SWEEP ${fmtClock(nextSweep)}`}
+      />
 
-      <div className="def-grid">
-        <Panel
-          label="01 // PERIMETER"
-          title="ICE.SYS"
-          className="def-win def-shield-win"
-          bodyClassName="def-shield"
-          right={<span className="panel-tag">{fmtPct(deterrence, 0)} DETERRENCE</span>}
-        >
+      <StatStrip
+        label="Defense stats"
+        items={[
+          { label: 'ICE', value: String(stats.defense) },
+          { label: 'REPEL', value: fmtPct(deterrence) },
+          { label: 'REPELLED', value: String(st.stats.intrusionsRepelled) },
+          { label: 'BREACHED', value: String(st.stats.breaches) },
+        ]}
+      />
+
+      <section className="panel shield-panel" aria-label="ICE shield">
+        <header className="panel-head">
+          <span className="overline">ICE</span>
+          <span className="panel-meta">{fmtPct(deterrence)} DETERRENCE</span>
+        </header>
+
+        <div className="shield-body">
           <div className="ring-wrap">
             <svg viewBox="0 0 220 220" className="shield-ring" aria-hidden="true">
               <circle cx="110" cy="110" r="104" className="ring-deco" />
@@ -106,191 +98,148 @@ export function DefenseView() {
             <div className="ring-center">
               <small>ICE RATING</small>
               <b>{stats.defense}</b>
-              <span>
-                DETERRENCE <em>{fmtPct(deterrence, 1)}</em>
-              </span>
+              <span>DETERRENCE {fmtPct(deterrence, 1)}</span>
             </div>
           </div>
 
           <div className="shield-info">
-            <div className="eyebrow">// THEY ARE WATCHING YOUR RIG</div>
-            <h3>HOLD THE LINE.</h3>
-            <p>
-              Every probe you repel leaks <b>+2 data</b>. If one lands, the attacker skims <b>8–14%</b> of the credits
-              you are holding. Convert idle cash into hardware before you walk away.
-            </p>
-
-            <div className="breakdown">
-              <div>
+            <ul className="kv">
+              <li>
                 <span>BLACKWALL</span>
                 <b>
                   {firewallTier.value} <small>{firewallTier.name}</small>
                 </b>
-              </div>
-              <div>
-                <span>AEGIS SUITE</span>
+              </li>
+              <li>
+                <span>AEGIS</span>
                 <b>
-                  +{aegisTier.value} <small>{aegisTier.name}</small>
+                  {aegisTier.value > 0 ? `+${aegisTier.value}` : '0'}{' '}
+                  <small>{aegisTier.value > 0 ? aegisTier.name : 'OFF'}</small>
                 </b>
-              </div>
-              <div>
-                <span>AVG PROBE POWER</span>
+              </li>
+              <li>
+                <span>AVG PROBE</span>
                 <b>
-                  {stats.threatBase} ATK{' '}
-                  <small>threat level {Math.floor((stats.hwLevels + stats.swLevels) / 2)}</small>
+                  {stats.threatBase} <small>ATK</small>
                 </b>
-              </div>
-            </div>
+              </li>
+            </ul>
 
             <div className="def-actions">
               {nextFw ? (
-                <button
-                  type="button"
-                  className={`btn buy-btn sm ${st.credits >= nextFw.cost ? 'is-ready' : 'is-poor'}`}
+                <BuyButton
+                  label={`BLACKWALL ${nextFw.value}`}
+                  cost={`₵${fmtCompact(nextFw.cost)}`}
+                  pct={clamp(st.credits / nextFw.cost, 0, 1) * 100}
+                  ready={st.credits >= nextFw.cost}
                   onClick={() => buyHw('firewall')}
-                >
-                  <span
-                    className="btn-fill"
-                    style={{ width: `${clamp(st.credits / nextFw.cost, 0, 1) * 100}%` }}
-                  />
-                  <span className="btn-label">
-                    <Icon name="shield" size={13} />
-                    <span>BLACKWALL {nextFw.value}</span>
-                    <b>₵{fmtCompact(nextFw.cost)}</b>
-                  </span>
-                </button>
+                  ariaLabel={`Upgrade Blackwall for ${nextFw.cost} credits`}
+                />
               ) : (
-                <span className="maxed-tag sm">
-                  <Icon name="check" size={13} /> BLACKWALL MAX
+                <span className="maxed">
+                  <Icon name="check" size={12} /> BLACKWALL MAX
                 </span>
               )}
               {nextAegis ? (
-                <button
-                  type="button"
-                  className={`btn buy-btn sm ${st.data >= nextAegis.cost ? 'is-ready' : 'is-poor'}`}
+                <BuyButton
+                  label={`AEGIS +${nextAegis.value}`}
+                  cost={`${nextAegis.cost} DATA`}
+                  pct={clamp(st.data / nextAegis.cost, 0, 1) * 100}
+                  ready={st.data >= nextAegis.cost}
                   onClick={() => buySw('aegis')}
-                >
-                  <span
-                    className="btn-fill"
-                    style={{ width: `${clamp(st.data / nextAegis.cost, 0, 1) * 100}%` }}
-                  />
-                  <span className="btn-label">
-                    <Icon name="shield" size={13} />
-                    <span>AEGIS +{nextAegis.value}</span>
-                    <b>{nextAegis.cost} DATA</b>
-                  </span>
-                </button>
+                  ariaLabel={`Install Aegis ${nextAegis.name} for ${nextAegis.cost} data`}
+                />
               ) : (
-                <span className="maxed-tag sm">
-                  <Icon name="check" size={13} /> AEGIS MAX
+                <span className="maxed">
+                  <Icon name="check" size={12} /> AEGIS MAX
                 </span>
               )}
             </div>
           </div>
-        </Panel>
+        </div>
+      </section>
 
-        <Panel
-          label="02 // THERMAL"
-          title="THERMAL.SYS"
-          className={`def-win def-heat-win heat-${hClass}`}
-          bodyClassName="def-heat"
-          right={<span className={`heat-chip ${hClass}`}>{HEAT_LABEL[hClass]}</span>}
-        >
+      <section className={`panel heat-panel heat-${hClass}`} aria-label="Heat">
+        <header className="panel-head">
+          <span className="overline">HEAT</span>
+          <span className={`heat-chip ${hClass}`}>{HEAT_LABEL[hClass]}</span>
+        </header>
+
+        <div className="heat-top">
           <div className="heat-big">
             <b>{Math.round(heat)}</b>
             <span>%</span>
-            <small>/ 100 · TRACE THRESHOLD</small>
           </div>
+          <small>TRACE AT 100</small>
+        </div>
 
-          <div className="heat-bar" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(heat)}>
-            <span className="heat-fill" style={{ width: `${heat}%` }} />
-            <i className="heat-threshold" style={{ left: '75%' }} />
+        <div
+          className="heat-bar"
+          role="meter"
+          aria-label="Heat"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(heat)}
+        >
+          <span className="heat-fill" style={{ width: `${heat}%` }} />
+          <i className="heat-threshold" style={{ left: '75%' }} aria-hidden="true" />
+        </div>
+
+        <div className="heat-facts">
+          <div>
+            <b>+{(7 * stats.heatMult).toFixed(1)}</b>
+            <small>PER BREACH</small>
           </div>
-          <div className="heat-scale">
-            <span>0</span>
-            <span>25</span>
-            <span>50</span>
-            <span>75</span>
-            <span>100</span>
+          <div>
+            <b>+{(11 * stats.heatMult).toFixed(1)}</b>
+            <small>PER FAIL</small>
           </div>
-
-          <div className="heat-facts">
-            <div>
-              <b>+{(7 * stats.heatMult).toFixed(1)}</b>
-              <small>per clean breach</small>
-            </div>
-            <div>
-              <b>+{(11 * stats.heatMult).toFixed(1)}</b>
-              <small>per burned attempt</small>
-            </div>
-            <div>
-              <b>−{stats.heatDecay.toFixed(1)}/s</b>
-              <small>passive bleed</small>
-            </div>
+          <div>
+            <b>−{stats.heatDecay.toFixed(1)}/s</b>
+            <small>COOLING</small>
           </div>
+        </div>
 
-          <p className="heat-note">
-            Hit <b>100%</b> and a trace completes: <b>10% of your credits are seized</b> and heat drops to 35%. Hot
-            rigs also draw probes faster. Upgrade the <b>Cryo Loop</b> or run fewer ops at once.
-          </p>
+        <p className="panel-note">A full trace seizes 10% of your credits.</p>
+      </section>
 
-          {st.stats.traces > 0 && (
-            <div className="heat-traces">
-              TRACES BURNED <b>{st.stats.traces}</b>
-            </div>
-          )}
-        </Panel>
-      </div>
-
-      <Panel
-        label="03 // INTRUSION MONITOR"
-        title="NETMON.EXE"
-        className="monitor-win"
-        bodyClassName="monitor-body"
-        right={
-          <span className="panel-tag">
-            {st.incoming.length > 0 ? 'RESOLVING SOON' : `NEXT SWEEP ~${fmtClock(nextSweep)}`}
+      <section className="panel monitor-panel" aria-label="Incoming probes">
+        <header className="panel-head">
+          <span className="overline">INTRUSIONS</span>
+          <span className="panel-meta">
+            {st.incoming.length > 0 ? 'ACTIVE' : `NEXT ${fmtClock(nextSweep)}`}
           </span>
-        }
-      >
+        </header>
+
         {st.incoming.length === 0 ? (
           <div className="probe-idle">
-            <div className="radar" aria-hidden="true">
-              <i className="radar-sweep" />
-              <span />
-              <span />
-            </div>
+            <div className="radar" aria-hidden="true" />
             <div>
               <b>NO ACTIVE PROBES</b>
-              <p>Next sweep in ~{fmtClock(nextSweep)}. Repelled probes pay +2 data each.</p>
+              <p>Next sweep in {fmtClock(nextSweep)}.</p>
             </div>
           </div>
         ) : (
           <div className="probe-list">
-            {st.incoming.map((inc, i) => (
-              <ProbeCard key={inc.id} inc={inc} index={i} clock={st.clock} defense={stats.defense} />
+            {st.incoming.map((inc) => (
+              <Probe key={inc.id} inc={inc} clock={st.clock} defense={stats.defense} />
             ))}
           </div>
         )}
-      </Panel>
+      </section>
 
-      <Panel
-        label="04 // SECURITY EVENTS"
-        title="AUTH.LOG"
-        className="sec-log-win"
-        bodyClassName="sec-log-body"
-        right={
-          <span className="panel-tag live">
-            <i className="online-dot" /> LIVE
+      <section className="panel log-panel" aria-label="Security log">
+        <header className="panel-head">
+          <span className="overline">SECURITY LOG</span>
+          <span className="panel-meta live">
+            <i className="live-dot" aria-hidden="true" /> LIVE
           </span>
-        }
-      >
+        </header>
+
         {securityLogs.length === 0 ? (
-          <p className="sec-empty">
-            No intrusion attempts logged yet. Give the grid a minute — someone will come knocking.
-          </p>
+          <p className="log-empty">No events yet.</p>
         ) : (
-          <div className="sec-lines">
+          <div className="log-list">
             {securityLogs.map((e) => (
               <div key={e.id} className={`log-line k-${e.kind}`}>
                 <span className="log-time">{fmtTime(e.ts)}</span>
@@ -300,53 +249,66 @@ export function DefenseView() {
             ))}
           </div>
         )}
-      </Panel>
+      </section>
     </div>
   );
 }
 
-function ProbeCard({
-  inc,
-  index,
-  clock,
-  defense,
+function BuyButton({
+  label,
+  cost,
+  pct,
+  ready,
+  onClick,
+  ariaLabel,
 }: {
-  inc: Incoming;
-  index: number;
-  clock: number;
-  defense: number;
+  label: string;
+  cost: string;
+  pct: number;
+  ready: boolean;
+  onClick: () => void;
+  ariaLabel: string;
 }) {
+  return (
+    <button
+      type="button"
+      className={`btn sm buy-btn ${ready ? 'is-ready' : 'is-poor'}`}
+      onClick={onClick}
+      aria-label={ariaLabel}
+    >
+      {!ready && <span className="btn-fill" style={{ width: `${pct}%` }} />}
+      <span className="btn-label">
+        <span>{label}</span>
+        <b>{cost}</b>
+      </span>
+    </button>
+  );
+}
+
+function Probe({ inc, clock, defense }: { inc: Incoming; clock: number; defense: number }) {
   const p = clamp((clock - inc.startedAt) / Math.max(0.1, inc.resolveAt - inc.startedAt), 0, 1);
   const remaining = Math.max(0, inc.resolveAt - clock);
   const odds = repelChance(defense, inc.power);
   const tone = odds >= 0.7 ? 'good' : odds >= 0.45 ? 'warn' : 'bad';
 
   return (
-    <div className={`probe-card tone-${tone}`} style={{ '--i': index } as CSSProperties}>
-      <div className="probe-alert" aria-hidden="true">
-        <Icon name="warning" size={19} />
-      </div>
+    <div className="probe">
       <Sigil char={inc.sigil} size="sm" />
       <div className="probe-body">
         <div className="probe-top">
-          <b className="probe-name">{inc.attacker}</b>
-          <span className="probe-tag">
-            <i className="blink-dot red" aria-hidden="true" /> PROBING YOUR ICE
-          </span>
-          <span className="probe-eta">IMPACT IN {remaining.toFixed(1)}s</span>
+          <b>{inc.attacker}</b>
+          <span>{remaining.toFixed(1)}s</span>
         </div>
-        <div className="probe-bar" aria-hidden="true">
-          <span style={{ width: `${p * 100}%` }} />
-        </div>
+        <Bar pct={p} label={`Probe progress ${Math.floor(p * 100)} percent`} />
         <div className="probe-meta">
           <span>
-            ATTACK <b>{inc.power}</b>
+            ATK <b>{inc.power}</b>
           </span>
           <span>
-            YOUR ICE <b>{defense}</b>
+            ICE <b>{defense}</b>
           </span>
           <span>
-            REPEL ODDS <b className={`tone-${tone}`}>{fmtPct(odds)}</b>
+            ODDS <b className={`odds-${tone}`}>{fmtPct(odds)}</b>
           </span>
         </div>
       </div>

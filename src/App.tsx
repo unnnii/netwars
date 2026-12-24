@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Backdrop } from './components/Backdrop';
 import { BootScreen } from './components/BootScreen';
 import { DefenseView } from './components/DefenseView';
 import { GridView } from './components/GridView';
@@ -7,7 +8,6 @@ import { NavRail } from './components/NavRail';
 import { OfflineModal } from './components/OfflineModal';
 import { RigView } from './components/RigView';
 import { SoftwareView } from './components/SoftwareView';
-import { Terminal } from './components/Terminal';
 import { ToastHost } from './components/ToastHost';
 import { TopBar } from './components/TopBar';
 import { initAudio } from './game/audio';
@@ -35,9 +35,6 @@ function CurrentView() {
 export default function App() {
   const booted = useUi((s) => s.booted);
   const view = useUi((s) => s.view);
-  const feedOpen = useUi((s) => s.feedOpen);
-  const closeFeed = useUi((s) => s.closeFeed);
-  const hasIncoming = useGame((s) => s.state.incoming.length > 0);
   const mainRef = useRef<HTMLElement>(null);
 
   // Each view starts at the top of its own scroll region.
@@ -50,12 +47,10 @@ export default function App() {
 
     const onVisibility = () => {
       if (document.hidden) {
-        // Leaving: snapshot the save + remember when we left.
         hiddenAt = Date.now();
         if (useUi.getState().booted) useGame.getState().saveNow();
         return;
       }
-      // Returning: settle any time spent hidden as an offline catch-up.
       if (hiddenAt !== null) {
         const away = (Date.now() - hiddenAt) / 1000;
         hiddenAt = null;
@@ -97,38 +92,21 @@ export default function App() {
     return () => window.removeEventListener('pointerdown', unlock);
   }, []);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') useUi.getState().closeFeed();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
   return (
     <>
       <div className="bg" aria-hidden="true">
-        <div className="bg-grid" />
-        <div className="bg-glow bg-glow-a" />
-        <div className="bg-glow bg-glow-b" />
-        <div className="bg-scan" />
+        <Backdrop view={view} />
       </div>
 
       <div className="app">
         <TopBar />
-        <NavRail />
         <main className="main" ref={mainRef}>
           <div className="view-swap" key={view}>
             <CurrentView />
           </div>
         </main>
-        {feedOpen && <div className="feed-backdrop" onClick={closeFeed} />}
-        <aside className={`terminal-col ${feedOpen ? 'open' : ''}`}>
-          <Terminal />
-        </aside>
+        <NavRail />
       </div>
-
-      <div className={`threat-vignette ${hasIncoming ? 'on' : ''}`} aria-hidden="true" />
 
       <OfflineModal />
       <ToastHost />

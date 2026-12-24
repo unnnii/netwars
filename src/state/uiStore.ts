@@ -23,9 +23,6 @@ interface UiStore {
   setView: (view: ViewId) => void;
   booted: boolean;
   finishBoot: () => void;
-  feedOpen: boolean;
-  toggleFeed: () => void;
-  closeFeed: () => void;
   muted: boolean;
   toggleMute: () => void;
   report: OfflineReport | null;
@@ -39,12 +36,9 @@ let toastSeq = 0;
 
 export const useUi = create<UiStore>((set, get) => ({
   view: 'home',
-  setView: (view) => set({ view, feedOpen: false }),
+  setView: (view) => set({ view }),
   booted: detectHadSave(),
   finishBoot: () => set({ booted: true }),
-  feedOpen: false,
-  toggleFeed: () => set({ feedOpen: !get().feedOpen }),
-  closeFeed: () => set({ feedOpen: false }),
   muted: isMuted(),
   toggleMute: () => {
     const next = !get().muted;

@@ -6,8 +6,7 @@ export function ToastHost() {
   return (
     <div className="toast-host" aria-live="polite">
       <div key={toast.id} className={`toast toast-${toast.tone}`}>
-        <span className="toast-mark">!</span>
-        <span>{toast.text}</span>
+        {toast.text}
       </div>
     </div>
   );

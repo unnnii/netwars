@@ -1,10 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import {
-  getStats,
-  getTelemetry,
-  logGauge,
-  TELEMETRY_PEAK,
-} from '../game/stats';
+import { getStats, getTelemetry, logGauge, TELEMETRY_PEAK } from '../game/stats';
 import { useGame } from '../game/store';
 import { Icon } from './Icon';
 
@@ -42,11 +37,11 @@ function fmtW(watts: number): string {
 /*  POWER DRAW TRACE                                                    */
 /* ------------------------------------------------------------------ */
 
-const CH_W = 900;
-const CH_H = 196;
-const CH_PAD_X = 6;
-const CH_PAD_TOP = 12;
-const CH_PAD_BOTTOM = 10;
+const CH_W = 600;
+const CH_H = 150;
+const CH_PAD_X = 4;
+const CH_PAD_TOP = 10;
+const CH_PAD_BOTTOM = 8;
 
 function PowerChart({ samples }: { samples: number[] }) {
   const data = samples.length >= 2 ? samples : [samples[0] ?? 0, samples[0] ?? 0];
@@ -55,6 +50,7 @@ function PowerChart({ samples }: { samples: number[] }) {
   const peak = Math.max(...data);
   const innerW = CH_W - CH_PAD_X * 2;
   const innerH = CH_H - CH_PAD_TOP - CH_PAD_BOTTOM;
+  const floorY = CH_PAD_TOP + innerH;
   const xAt = (i: number) => CH_PAD_X + (i * innerW) / (n - 1);
   const yAt = (v: number) => CH_PAD_TOP + innerH - (v / maxV) * innerH;
 
@@ -62,13 +58,12 @@ function PowerChart({ samples }: { samples: number[] }) {
   for (let i = 1; i < n; i++) {
     line += ` H ${xAt(i).toFixed(1)} V ${yAt(data[i]).toFixed(1)}`;
   }
-  const area = `${line} V ${CH_PAD_TOP + innerH} H ${CH_PAD_X} Z`;
+  const area = `${line} V ${floorY} H ${CH_PAD_X} Z`;
   const lastX = xAt(n - 1);
   const lastY = yAt(data[n - 1]);
-  const floorY = CH_PAD_TOP + innerH;
 
-  const rows = [0, 0.25, 0.5, 0.75, 1].map((t) => CH_PAD_TOP + innerH * t);
-  const cols = [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => CH_PAD_X + innerW * t);
+  const rows = [0, 0.5, 1].map((t) => CH_PAD_TOP + innerH * t);
+  const cols = [0, 0.25, 0.5, 0.75, 1].map((t) => CH_PAD_X + innerW * t);
 
   return (
     <svg
@@ -79,7 +74,7 @@ function PowerChart({ samples }: { samples: number[] }) {
     >
       <defs>
         <linearGradient id="draw-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.2" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.18" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="draw-line" x1="0" y1="0" x2="1" y2="0">
@@ -97,13 +92,7 @@ function PowerChart({ samples }: { samples: number[] }) {
 
       <path d={area} className="power-area" />
       <path d={line} className="power-line" />
-      <line
-        className="power-cursor"
-        x1={lastX}
-        x2={lastX}
-        y1={CH_PAD_TOP}
-        y2={floorY}
-      />
+      <line className="power-cursor" x1={lastX} x2={lastX} y1={CH_PAD_TOP} y2={floorY} />
       <circle cx={lastX} cy={lastY} r="7" className="power-ping" />
       <circle cx={lastX} cy={lastY} r="3" className="power-dot" />
     </svg>
@@ -113,6 +102,14 @@ function PowerChart({ samples }: { samples: number[] }) {
 /* ------------------------------------------------------------------ */
 /*  HOME / CORE POWER DRAW                                             */
 /* ------------------------------------------------------------------ */
+
+const PARTS = [
+  { key: 'base', label: 'BASE', color: '#5a5a5a' },
+  { key: 'compute', label: 'COMPUTE', color: '#f2f2f2' },
+  { key: 'memory', label: 'MEMORY', color: '#a8a8a8' },
+  { key: 'ice', label: 'ICE', color: '#7d7d7d' },
+  { key: 'cooling', label: 'COOLING', color: '#cfcfcf' },
+] as const;
 
 export function HomeView() {
   const st = useGame((s) => s.state);
@@ -144,25 +141,25 @@ export function HomeView() {
 
   const peak = Math.max(...hist, draw);
 
-  const parts = [
-    { key: 'base', label: 'BASE', w: 18 },
-    { key: 'compute', label: 'COMPUTE', w: stats.compute * 4.2 },
-    { key: 'memory', label: 'MEMORY', w: stats.slots * 3 },
-    { key: 'ice', label: 'ICE', w: st.hardware.firewall * 6 },
-    { key: 'cooling', label: 'COOLING', w: st.hardware.cooler * 5 },
-  ];
+  const raw: Record<string, number> = {
+    base: 18,
+    compute: stats.compute * 4.2,
+    memory: stats.slots * 3,
+    ice: st.hardware.firewall * 6,
+    cooling: st.hardware.cooler * 5,
+  };
+  const parts = PARTS.map((p) => ({ ...p, w: raw[p.key] }));
   const totalRaw = parts.reduce((sum, p) => sum + p.w, 0);
 
   return (
-    <div className="view home-view power-view">
-      <section className="power-panel" aria-label="Core power draw">
+    <div className="view home-view">
+      <section className="power" aria-label="Core power draw">
         <header className="power-head">
-          <span className="eyebrow">
-            <i className="online-dot" aria-hidden="true" /> CORE_TELEMETRY
+          <span className="overline">
+            <i className="live-dot" aria-hidden="true" />
+            SERVER_01
           </span>
-          <span className="power-node">
-            SERVER_01 <i>//</i> <b>{serverClass(stats.hwLevels)}</b>
-          </span>
+          <span className="power-node">{serverClass(stats.hwLevels)}</span>
         </header>
 
         <div className="power-hero">
@@ -171,25 +168,20 @@ export function HomeView() {
             style={{ '--pulse-dur': `${pulseDur}s` } as CSSProperties}
             aria-hidden="true"
           >
-            <span className="power-orbit" />
-            <span className="power-ring r1" />
-            <span className="power-ring r2" />
-            <span className="power-ring r3" />
-            <span className="power-core-box">
-              <Icon name="cpu" size={30} />
+            <span className="ring r1" />
+            <span className="ring r2" />
+            <span className="ring r3" />
+            <span className="power-chip">
+              <Icon name="cpu" size={28} />
             </span>
           </div>
 
           <div className="power-readout">
-            <h1 className="power-kicker">CORE POWER DRAW</h1>
-            <div
-              className="power-value"
-              role="status"
-              aria-label={`Core power draw ${draw} watts`}
-            >
+            <p className="power-caption">CORE POWER DRAW</p>
+            <h1 className="power-value" role="status" aria-label={`Core power draw ${draw} watts`}>
               <b>{draw}</b>
               <span>W</span>
-            </div>
+            </h1>
             <div
               className="power-meter"
               role="meter"
@@ -204,24 +196,17 @@ export function HomeView() {
             <div className="power-scale">
               <span>0 W</span>
               <span>
-                RIG CEILING <b>{ceiling} W</b>
+                CEILING <b>{ceiling} W</b>
               </span>
             </div>
           </div>
         </div>
 
-        <section className="power-scope" aria-label="Live power draw trace">
-          <header className="power-scope-head">
-            <span>
-              LIVE_DRAW <i>//</i> LAST {DRAW_SAMPLES} SAMPLES
-            </span>
-            <span className="power-scope-meta">
-              <span>
-                NOW <b>{draw} W</b>
-              </span>
-              <span>
-                PEAK <b>{peak} W</b>
-              </span>
+        <section className="chart-card" aria-label="Live power draw trace">
+          <header className="chart-head">
+            <span className="overline">POWER DRAW</span>
+            <span className="chart-meta">
+              PEAK <b>{peak} W</b>
             </span>
           </header>
           <PowerChart samples={hist} />
@@ -232,22 +217,14 @@ export function HomeView() {
             {parts.map(
               (p) =>
                 p.w > 0 && (
-                  <i
-                    key={p.key}
-                    data-part={p.key}
-                    style={{ width: `${(p.w / totalRaw) * 100}%` }}
-                  />
+                  <i key={p.key} style={{ width: `${(p.w / totalRaw) * 100}%`, background: p.color }} />
                 ),
             )}
           </div>
           <ul className="power-legend">
             {parts.map((p) => (
-              <li
-                key={p.key}
-                data-part={p.key}
-                className={p.w <= 0 ? 'is-zero' : undefined}
-              >
-                <i className="power-swatch" aria-hidden="true" />
+              <li key={p.key} className={p.w <= 0 ? 'is-zero' : undefined}>
+                <i className="power-swatch" style={{ background: p.color }} aria-hidden="true" />
                 <span>{p.label}</span>
                 <b>{fmtW(p.w)} W</b>
               </li>
