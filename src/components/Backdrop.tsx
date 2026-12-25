@@ -2,16 +2,21 @@ import type { ReactNode } from 'react';
 import type { ViewId } from '../game/types';
 
 const ART: Record<ViewId, ReactNode> = {
-  home: (
+  rig: (
     <>
-      <circle cx="300" cy="300" r="282" />
-      <circle cx="300" cy="300" r="222" strokeDasharray="2 10" />
-      <circle cx="300" cy="300" r="162" />
-      <rect x="206" y="150" width="188" height="300" rx="40" />
-      <rect x="240" y="186" width="120" height="86" rx="18" />
+      <rect x="96" y="96" width="408" height="408" rx="42" />
+      <rect x="246" y="200" width="108" height="108" rx="12" />
+      <rect x="278" y="232" width="44" height="44" rx="6" />
+      <path d="M246 254H150M354 254H450M300 200V140M300 308V368" />
+      <path d="M150 254V160H190M150 254V348H190M450 254V160H410M450 254V348H410" />
+      <circle cx="120" cy="120" r="7" />
+      <circle cx="480" cy="120" r="7" />
+      <circle cx="120" cy="480" r="7" />
+      <circle cx="480" cy="480" r="7" />
+      <path d="M140 140h40M420 140h40M140 460h40M420 460h40" strokeDasharray="2 10" />
     </>
   ),
-  grid: (
+  network: (
     <>
       <circle cx="300" cy="300" r="256" />
       <ellipse cx="300" cy="300" rx="256" ry="96" />
@@ -26,41 +31,28 @@ const ART: Record<ViewId, ReactNode> = {
       <circle cx="140" cy="180" r="7" />
     </>
   ),
-  rig: (
+  ops: (
     <>
-      <path d="M300 168V86M282 86h36" />
-      <circle cx="300" cy="70" r="12" />
-      <rect x="212" y="168" width="176" height="360" rx="26" />
-      <rect x="236" y="196" width="128" height="92" rx="12" />
-      <path d="M256 214h88M256 232h56" />
-      <path d="M244 330h112M244 356h112M244 382h112M244 408h112M244 434h112" />
-      <circle cx="272" cy="480" r="9" />
-      <path d="M300 480h48" />
-      <path d="M176 226h-26v92h26M424 226h26v92h-26" />
-      <path d="M176 448h-26v-70h26M424 448h26v-70h-26" />
+      <rect x="92" y="120" width="416" height="360" rx="30" />
+      <path d="M92 176h416" />
+      <circle cx="128" cy="148" r="4" />
+      <circle cx="146" cy="148" r="4" />
+      <circle cx="164" cy="148" r="4" />
+      <path d="M138 232l26 24-26 24M184 280h76" />
+      <path d="M138 346h64M232 346h96M358 346h58" strokeDasharray="2 10" />
+      <path d="M138 400h120M290 400h90" strokeDasharray="2 10" />
+      <path d="M346 252l36 22-36 22" />
     </>
   ),
-  software: (
+  market: (
     <>
-      <rect x="92" y="140" width="416" height="320" rx="30" />
-      <path d="M92 196h416" />
-      <circle cx="128" cy="168" r="4" />
-      <circle cx="146" cy="168" r="4" />
-      <circle cx="164" cy="168" r="4" />
-      <path d="M138 262l26 24-26 24M184 310h76" />
-      <path d="M138 380h64M226 380h96M346 380h58" strokeDasharray="2 10" />
-      <path d="M346 286l36 22-36 22" />
-      <path d="M118 430h364" strokeDasharray="2 10" />
-    </>
-  ),
-  defense: (
-    <>
-      <path d="M300 56l180 62v186c0 122-86 198-180 240-94-42-180-118-180-240V118z" />
-      <path d="M300 118l124 42v144c0 88-60 144-124 176-64-32-124-88-124-176V160z" />
-      <circle cx="300" cy="282" r="48" />
-      <path d="M280 284l15 16 27-36" />
-      <path d="M300 330v62" />
-      <path d="M120 452h-44M524 452h-44" strokeDasharray="2 10" />
+      <path d="M120 150l86-44 86 44-86 44z" />
+      <path d="M120 240l86-44 86 44-86 44z" />
+      <path d="M120 330l86-44 86 44-86 44z" />
+      <path d="M330 190l86-44 86 44-86 44z" />
+      <path d="M330 280l86-44 86 44-86 44z" />
+      <path d="M330 370l86-44 86 44-86 44z" />
+      <circle cx="300" cy="300" r="256" strokeDasharray="2 10" />
     </>
   ),
 };

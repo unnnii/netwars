@@ -1,5 +1,5 @@
 import { initAudio, playSfx } from '../game/audio';
-import { HARDWARE, HARDWARE_ORDER, MAX_HW_LEVEL, MAX_SW_LEVEL, SOFTWARE, SOFTWARE_ORDER } from '../game/content';
+import { MAX_PROGRAM_LEVEL, PROGRAMS, PROGRAM_ORDER } from '../game/content';
 import { useGame } from '../game/store';
 import type { ViewId } from '../game/types';
 import { useUi } from '../state/uiStore';
@@ -12,23 +12,21 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-  { id: 'home', label: 'HOME', icon: 'server' },
-  { id: 'grid', label: 'GRID', icon: 'grid' },
   { id: 'rig', label: 'RIG', icon: 'cpu' },
-  { id: 'software', label: 'TOOLS', icon: 'code' },
-  { id: 'defense', label: 'DEFENSE', icon: 'shield' },
+  { id: 'network', label: 'NETWORK', icon: 'grid' },
+  { id: 'ops', label: 'OPS', icon: 'terminal' },
+  { id: 'market', label: 'MARKET', icon: 'coin' },
 ];
 
 export function NavRail() {
   const view = useUi((s) => s.view);
   const setView = useUi((s) => s.setView);
   const st = useGame((s) => s.state);
-  const incoming = st.incoming.length;
-  const hwReady = HARDWARE_ORDER.some(
-    (id) => st.hardware[id] < MAX_HW_LEVEL[id] && st.credits >= HARDWARE[id].tiers[st.hardware[id] + 1].cost,
-  );
-  const swReady = SOFTWARE_ORDER.some(
-    (id) => st.software[id] < MAX_SW_LEVEL[id] && st.data >= SOFTWARE[id].tiers[st.software[id] + 1].cost,
+
+  const alertCount = st.incoming.length + st.counterOffers.length;
+  const rigNeedsBoard = st.servers.some((srv) => srv.boardId === null);
+  const marketReady = PROGRAM_ORDER.some(
+    (id) => st.software[id] < MAX_PROGRAM_LEVEL[id] && st.data >= PROGRAMS[id].tiers[st.software[id] + 1].cost,
   );
 
   const jump = (id: ViewId) => {
@@ -42,9 +40,14 @@ export function NavRail() {
       {NAV.map((item) => {
         const active = view === item.id;
         let badge: 'ready' | 'alert' | null = null;
-        if (item.id === 'home' && hwReady) badge = 'ready';
-        if (item.id === 'software' && swReady) badge = 'ready';
-        if (item.id === 'defense' && incoming > 0) badge = 'alert';
+        let count = 0;
+        if (item.id === 'rig' && rigNeedsBoard) badge = 'ready';
+        if (item.id === 'network' && alertCount > 0) {
+          badge = 'alert';
+          count = alertCount;
+        }
+        if (item.id === 'ops' && st.ops.length > 0) badge = 'ready';
+        if (item.id === 'market' && marketReady) badge = 'ready';
         return (
           <button
             key={item.id}
@@ -57,7 +60,7 @@ export function NavRail() {
             <span className="nav-ico">
               <Icon name={item.icon} size={18} />
               {badge === 'ready' && <i className="nav-dot" />}
-              {badge === 'alert' && <i className="nav-alert">{incoming}</i>}
+              {badge === 'alert' && <i className="nav-alert">{count}</i>}
             </span>
             <span className="nav-label" aria-hidden="true">
               {item.label}

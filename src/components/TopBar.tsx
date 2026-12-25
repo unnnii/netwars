@@ -1,5 +1,5 @@
 import { initAudio, playSfx } from '../game/audio';
-import { fmtCompact, fmtCredits, fmtPct, getStats, repelChance } from '../game/stats';
+import { fmtCompact, fmtCredits, fmtPct, fmtRate, getStats, repelChance } from '../game/stats';
 import { useGame } from '../game/store';
 import type { ViewId } from '../game/types';
 import { useUi } from '../state/uiStore';
@@ -10,9 +10,11 @@ export function TopBar() {
   const muted = useUi((s) => s.muted);
   const toggleMute = useUi((s) => s.toggleMute);
 
-  const stats = getStats(st.hardware, st.software);
+  const stats = getStats(st);
   const incoming = st.incoming[0];
-  const probeOdds = incoming ? repelChance(stats.defense, incoming.power) : 0;
+  const incomingServer = incoming ? stats.servers.find((d) => d.serverId === incoming.serverId) : null;
+  const repelOdds = incoming ? repelChance(incomingServer?.defense ?? 0, incoming.power) : 0;
+  const income = stats.cps + stats.skimRate;
 
   const go = (next: ViewId) => {
     initAudio();
@@ -23,7 +25,7 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <button type="button" className="brand" onClick={() => go('home')} aria-label="ZEROTRACE — home">
+        <button type="button" className="brand" onClick={() => go('rig')} aria-label="ZEROTRACE — open rig">
           <span className="brand-mark" aria-hidden="true">
             Z
           </span>
@@ -35,10 +37,10 @@ export function TopBar() {
         <div className="hud">
           <div
             className="hud-credits"
-            aria-label={`Credits ${fmtCredits(st.credits)}, earning ${fmtCompact(stats.cps, 1)} per second`}
+            aria-label={`Unbanked credits ${fmtCredits(st.credits)}, earning ${fmtCompact(income, 1)} per second`}
           >
             <b>{fmtCredits(st.credits)}</b>
-            <em>+{fmtCompact(stats.cps, 1)}/s</em>
+            <em>+₵{fmtRate(income)}/s</em>
           </div>
 
           <div className="hud-data" aria-label={`Data ${fmtCompact(st.data, 1)}`}>
@@ -50,11 +52,11 @@ export function TopBar() {
             <button
               type="button"
               className="hud-alert"
-              onClick={() => go('defense')}
-              aria-label={`Incoming probe from ${incoming.attacker}, ${fmtPct(probeOdds)} repel odds — open defense`}
+              onClick={() => go('network')}
+              aria-label={`Incoming raid from ${incoming.attacker} on ${incoming.serverName}, ${fmtPct(repelOdds)} repel odds — open network`}
             >
               <i className="live-dot" aria-hidden="true" />
-              {st.incoming.length > 1 && <span>{st.incoming.length}</span>}
+              <span>{st.incoming.length}</span>
             </button>
           )}
 

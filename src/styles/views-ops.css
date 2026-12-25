@@ -1,0 +1,247 @@
+/* ------------------------------------------------------------------ */
+/*  OPS VIEW — active operations, deployed botnets, event feed         */
+/* ------------------------------------------------------------------ */
+
+.ops-view {
+  gap: 18px;
+}
+
+.ops-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------------- active operations ---------------- */
+
+.op-list,
+.botnet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.op-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+}
+
+.op-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.op-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.op-id-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.op-id-text b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.op-id-text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.op-eta {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.op-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.op-reward {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.btn.op-abort {
+  flex: none;
+  width: auto;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* ---------------- botnets on rivals ---------------- */
+
+.botnet-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.botnet-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.botnet-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.botnet-row-top b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.botnet-row-top span {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.botnet-row-sub {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------------- feed ---------------- */
+
+.feed-filter {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.feed-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.feed-line {
+  display: grid;
+  grid-template-columns: auto 10px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 7px;
+  padding: 9px 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.feed-line + .feed-line {
+  border-top: 1px solid var(--line);
+}
+
+.feed-time {
+  font-size: 8px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.feed-mark {
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+.feed-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.feed-good .feed-text,
+.feed-hack .feed-text {
+  color: var(--ink);
+}
+
+.feed-bad .feed-text,
+.feed-warn .feed-text {
+  color: var(--text);
+}
+
+.feed-ambient .feed-text {
+  color: var(--muted);
+}
+
+.feed-good .feed-mark,
+.feed-hack .feed-mark {
+  color: var(--ink);
+}
+
+.feed-bad .feed-mark,
+.feed-warn .feed-mark {
+  color: var(--text);
+}

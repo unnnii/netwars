@@ -79,7 +79,7 @@ export type SfxName =
   | 'attack-incoming'
   | 'attack-repelled'
   | 'attack-breached'
-  | 'trace'
+  | 'honeypot'
   | 'target-ready';
 
 export function playSfx(name: SfxName): void {
@@ -128,10 +128,10 @@ export function playSfx(name: SfxName): void {
       tone(420, 0, 0.4, 'sawtooth', 0.055, 70);
       tone(210, 0.05, 0.3, 'square', 0.03, 60);
       break;
-    case 'trace':
-      tone(660, 0, 0.12, 'sawtooth', 0.045, 220);
-      tone(520, 0.13, 0.12, 'sawtooth', 0.04, 160);
-      tone(380, 0.26, 0.22, 'sawtooth', 0.04, 70);
+    case 'honeypot':
+      tone(880, 0, 0.09, 'triangle', 0.045, 440);
+      tone(440, 0.1, 0.14, 'sawtooth', 0.035, 180);
+      tone(660, 0.26, 0.12, 'triangle', 0.03, 990);
       break;
     case 'target-ready':
       tone(988, 0, 0.07, 'sine', 0.018, 1318);

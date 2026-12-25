@@ -33,7 +33,7 @@ export function OfflineModal() {
 
         <div className="modal-grid">
           <div>
-            <small>CREDITS</small>
+            <small>UNBANKED CREDITS</small>
             <b>+₵{fmtCompact(report.credits)}</b>
           </div>
           <div>
@@ -41,14 +41,16 @@ export function OfflineModal() {
             <b>+{fmtCompact(report.data)}</b>
           </div>
           <div>
-            <small>BREACHES WON</small>
+            <small>OPS WON</small>
             <b>{report.opsWon}</b>
           </div>
           <div>
-            <small>BREACHES LOST</small>
+            <small>OPS LOST</small>
             <b>{report.opsFailed}</b>
           </div>
         </div>
+
+        <p className="modal-note">Rivals don't raid while you're offline. Your unbanked income is waiting — bank it in RIG.</p>
 
         <button type="button" className="btn" onClick={close}>
           RESUME <Icon name="arrow" size={14} />

@@ -1,15 +1,7 @@
 import { create } from 'zustand';
 import { isMuted, setMuted } from '../game/audio';
-import { SAVE_KEY } from '../game/save';
+import { hasCurrentSave } from '../game/save';
 import type { OfflineReport, ViewId } from '../game/types';
-
-function detectHadSave(): boolean {
-  try {
-    return Boolean(localStorage.getItem(SAVE_KEY));
-  } catch {
-    return false;
-  }
-}
 
 export type ToastTone = 'bad' | 'warn' | 'good' | 'info';
 export interface Toast {
@@ -21,6 +13,9 @@ export interface Toast {
 interface UiStore {
   view: ViewId;
   setView: (view: ViewId) => void;
+  /** Server selected in RIG / targeted by MARKET purchases. null = first server. */
+  serverId: string | null;
+  selectServer: (serverId: string) => void;
   booted: boolean;
   finishBoot: () => void;
   muted: boolean;
@@ -35,9 +30,11 @@ interface UiStore {
 let toastSeq = 0;
 
 export const useUi = create<UiStore>((set, get) => ({
-  view: 'home',
+  view: 'rig',
   setView: (view) => set({ view }),
-  booted: detectHadSave(),
+  serverId: null,
+  selectServer: (serverId) => set({ serverId }),
+  booted: hasCurrentSave(),
   finishBoot: () => set({ booted: true }),
   muted: isMuted(),
   toggleMute: () => {

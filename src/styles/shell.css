@@ -244,9 +244,9 @@
   bottom: calc(12px + env(safe-area-inset-bottom));
   z-index: 30;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 2px;
-  width: min(430px, calc(100% - 24px));
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  width: min(400px, calc(100% - 24px));
   padding: 6px;
   background: rgba(14, 14, 14, 0.9);
   border: 1px solid var(--line-2);

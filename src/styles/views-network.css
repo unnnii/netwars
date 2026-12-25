@@ -1,0 +1,703 @@
+/* ------------------------------------------------------------------ */
+/*  NETWORK VIEW — bot PvP map, intel, incoming raids, honeypot traces */
+/* ------------------------------------------------------------------ */
+
+.network-view {
+  gap: 18px;
+}
+
+/* ---------------- status pills ---------------- */
+
+.net-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.status-pill svg {
+  color: var(--muted);
+}
+
+.status-pill.is-on {
+  border-color: var(--line-3);
+  color: var(--ink);
+}
+
+.status-pill.is-on svg {
+  color: var(--ink);
+}
+
+/* ---------------- incoming raids + counter offers ---------------- */
+
+.alert-list,
+.counter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.incoming-card,
+.counter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+}
+
+.incoming-card.is-counter {
+  background: var(--surface-2);
+  border-color: var(--ink);
+}
+
+.counter-card {
+  border-color: var(--ink);
+  background: var(--surface-2);
+}
+
+.incoming-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.incoming-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.incoming-eta {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.incoming-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.incoming-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.incoming-main b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.incoming-main span {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.btn.incoming-go,
+.btn.counter-go {
+  flex: none;
+  width: auto;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.btn.counter-go {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #0a0a0a;
+}
+
+/* ---------------- ring map ---------------- */
+
+.net-map-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.net-map {
+  position: relative;
+  width: min(100%, 356px);
+  aspect-ratio: 1;
+  margin: 2px auto 0;
+}
+
+.net-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.net-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 0.5;
+}
+
+.net-ring-2 {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-dasharray: 1.2 2.4;
+}
+
+.net-spoke {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 0.35;
+}
+
+.net-spoke.is-on {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 0.5;
+  stroke-dasharray: 1.6 1.6;
+  animation: spokeDash 1.2s linear infinite;
+}
+
+@keyframes spokeDash {
+  to {
+    stroke-dashoffset: -3.2;
+  }
+}
+
+.net-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: clamp(72px, 23vw, 86px);
+  aspect-ratio: 1;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.net-core svg {
+  margin-bottom: 1px;
+  color: var(--muted);
+}
+
+.net-core b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.net-core span {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.net-core.is-alert {
+  border-color: var(--ink);
+  animation: coreAlert 1.6s ease-in-out infinite;
+}
+
+@keyframes coreAlert {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.1);
+  }
+}
+
+.net-node {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(46px, 14.5vw, 56px);
+  height: clamp(46px, 14.5vw, 56px);
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--text);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s,
+    opacity 0.2s,
+    transform 0.15s var(--ease);
+}
+
+.net-node:hover {
+  border-color: var(--line-3);
+}
+
+.net-node:active {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+.net-node.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #0a0a0a;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
+}
+
+.net-node.is-cooldown {
+  border-style: dashed;
+  opacity: 0.45;
+}
+
+.net-node.is-op {
+  border-color: var(--ink);
+}
+
+.net-node.has-bot:not(.on) {
+  border-color: var(--ink);
+}
+
+.node-sigil {
+  font-family: var(--font-mono);
+  font-size: clamp(14px, 4.2vw, 17px);
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.node-badge {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.node-op {
+  top: 2px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  background: var(--ink);
+  border: 1.5px solid var(--surface);
+  animation: dotPulse 1.6s ease-out infinite;
+}
+
+.net-node.on .node-op {
+  background: #0a0a0a;
+  border-color: var(--ink);
+}
+
+.node-bot {
+  right: 2px;
+  bottom: 2px;
+  width: 8px;
+  height: 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.net-node.on .node-bot {
+  background: var(--ink);
+  border-color: #0a0a0a;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.node-trap {
+  top: -3px;
+  left: -3px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  background: var(--ink);
+  border: 1.5px solid var(--bg);
+  color: #0a0a0a;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.net-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.net-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.leg {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--line-3);
+}
+
+.leg-ready {
+  background: var(--muted);
+  border-color: var(--muted);
+}
+
+.leg-op {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.leg-cd {
+  border-style: dashed;
+}
+
+.leg-bot {
+  border: 2px solid var(--ink);
+  background: transparent;
+}
+
+/* ---------------- rival intel card ---------------- */
+
+.rival-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.rival-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rival-id {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rival-handle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rival-meta {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.03em;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.tier {
+  flex: none;
+  padding: 5px 8px;
+  background: transparent;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tier-soft {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #0a0a0a;
+}
+
+.tier-standard {
+  border-color: var(--line-3);
+  color: var(--ink);
+}
+
+.tier-hardened {
+  border-color: var(--line-3);
+  border-style: dashed;
+  color: var(--ink);
+}
+
+.tier-fortified {
+  background: var(--fill-2);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.rival-note {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.rival-intel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.intel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 4px;
+  background: var(--surface-2);
+  border-radius: 12px;
+}
+
+.intel small {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.intel b {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.intel-line {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.intel-warn {
+  padding: 9px 11px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.rival-op {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface-2);
+  border-radius: 16px;
+}
+
+.rival-op-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rival-op-top b {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rival-op-sub {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.rival-calc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.rival-calc b {
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.rival-btns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 8px;
+}
+
+.rival-btns.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rival-btns .btn.sm {
+  min-height: 48px;
+  padding: 0 8px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.rival-btns .btn small {
+  opacity: 0.72;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.btn.rival-raid {
+  font-weight: 700;
+}
+
+.botnet-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.botnet-on {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+}
+
+.botnet-on .overline {
+  color: var(--ink);
+}
+
+.botnet-on b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.botnet-on small {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.botnet-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.botnet-title small {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  color: var(--muted);
+}

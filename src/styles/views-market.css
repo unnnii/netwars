@@ -1,0 +1,251 @@
+/* ------------------------------------------------------------------ */
+/*  MARKET VIEW — parts, boards, services, programs                    */
+/* ------------------------------------------------------------------ */
+
+.market-view {
+  gap: 16px;
+}
+
+.market-target {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------------- section tabs ---------------- */
+
+.seg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.seg-btn {
+  min-height: 38px;
+  padding: 0 3px;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.seg-btn:hover {
+  color: var(--text);
+}
+
+.seg-btn.on {
+  background: var(--ink);
+  color: #0a0a0a;
+}
+
+/* ---------------- shop sections ---------------- */
+
+.shop-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cat-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.cat-row::-webkit-scrollbar {
+  display: none;
+}
+
+.shop-hint {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------------- services ---------------- */
+
+.svc-card,
+.prog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.svc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.svc-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.svc-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
+}
+
+.svc-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.svc-list li + li {
+  border-top: 1px dashed var(--line);
+}
+
+.svc-list b {
+  flex: none;
+  max-width: 62%;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.btn.svc-btn {
+  min-height: 46px;
+  margin-top: 2px;
+  padding: 0 12px;
+  gap: 6px;
+  border-radius: 15px;
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+}
+
+.btn.svc-btn small {
+  font-size: 8.5px;
+  letter-spacing: 0.05em;
+}
+
+.btn.svc-btn:disabled {
+  color: var(--muted);
+}
+
+/* ---------------- programs ---------------- */
+
+.prog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prog-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prog-id {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.prog-id b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.prog-id span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.prog-tagline {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.prog-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 13px;
+}
+
+.prog-tier small {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.prog-tier b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.prog-tier span {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.prog-tier.is-next {
+  background: transparent;
+  border-color: var(--line-2);
+  border-style: dashed;
+}
+
+.prog-tier.is-next b {
+  color: var(--text);
+}
