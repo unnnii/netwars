@@ -216,7 +216,7 @@ export function NetworkView() {
                 style={{ left: `${n.x.toFixed(2)}%`, top: `${n.y.toFixed(2)}%` }}
                 onClick={() => setSelectedRival(x.id)}
                 aria-pressed={selected}
-                aria-label={`${x.handle}: ${state === 'op' ? 'operation running' : state === 'cooldown' ? 'rebuilding ICE' : 'available'}${probed ? `, defense ${x.defense}, vault ${x.vault} credits` : ', unprobed'}`}
+                aria-label={`${x.handle}: ${state === 'op' ? 'operation running' : state === 'cooldown' ? 'rebuilding ICE' : 'available'}${probed ? `, defense ${x.defense}, vault ${x.vault} dollars` : ', unprobed'}`}
               >
                 <span className="node-sigil" aria-hidden="true">
                   {x.sigil}
@@ -405,7 +405,7 @@ function RivalPanel({
             </span>
             <b>
               {botnet.mode === 'skim'
-                ? `+₵${fmtRate(skimRateFor(r.vault))}/s skimmed into unbanked`
+                ? `+$${fmtRate(skimRateFor(r.vault))}/s skimmed into unbanked`
                 : '+8% attack while it lends you CPU'}
             </b>
             <small>
@@ -426,9 +426,9 @@ function RivalPanel({
                 className="btn ghost sm"
                 onClick={() => onPlant('skim')}
                 disabled={onCooldown}
-                aria-label={`Plant skim botnet on ${r.handle}: skims credits every second`}
+                aria-label={`Plant skim botnet on ${r.handle}: skims dollars every second`}
               >
-                SKIM <small>+₵/s</small>
+                SKIM <small>+$/s</small>
               </button>
               <button
                 type="button"

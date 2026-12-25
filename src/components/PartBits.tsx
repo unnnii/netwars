@@ -13,7 +13,7 @@ export function partSpecs(p: PartDef): PartSpec[] {
   if (p.raidSpeed) out.push({ k: 'OPS SPEED', v: `+${Math.round(p.raidSpeed * 100)}%` });
   if (p.cooling) out.push({ k: 'COOLING', v: `−${p.cooling} heat` });
   if (p.defense) out.push({ k: 'DEFENSE', v: `+${p.defense}` });
-  if (p.lure) out.push({ k: 'LURE', v: `₵${p.lure} fake` });
+  if (p.lure) out.push({ k: 'LURE', v: `$${p.lure} fake` });
   if (p.traceTime) out.push({ k: 'TRACE', v: `+${p.traceTime}s window` });
   if (p.yieldPenalty) out.push({ k: 'DRAIN', v: `−${Math.round(p.yieldPenalty * 100)}% yield` });
   out.push({ k: 'POWER', v: `${p.power}W` });

@@ -353,7 +353,7 @@ export function fmtCompact(n: number, digits = 2): string {
 
 /** Credits with the currency mark. */
 export function fmtCredits(n: number): string {
-  return `₵${fmtCompact(Math.max(0, n))}`;
+  return `$${fmtCompact(Math.max(0, n))}`;
 }
 
 /** Credits per second with one decimal below 100. */

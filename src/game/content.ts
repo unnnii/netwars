@@ -183,9 +183,9 @@ export const FIREWALL_PARTS: PartDef[] = [
 ];
 
 export const HONEYPOT_PARTS: PartDef[] = [
-  part('hp_glass', 'honeypot', 'GLASS TRAP', 'GLASS', 160, 16, 2, { lure: 25, traceTime: 12, yieldPenalty: 0.1 }, 'Fake vault with ₵25 lure. Costs 10% server yield.'),
-  part('hp_mirror', 'honeypot', 'MIRROR VAULT', 'MIRROR', 750, 32, 4, { lure: 80, traceTime: 10, yieldPenalty: 0.08 }, 'Richer ₵80 lure and a 10s trace. Costs 8% server yield.'),
-  part('hp_abyss', 'honeypot', 'ABYSS TRAP', 'ABYSS', 2600, 55, 6, { lure: 220, traceTime: 8, yieldPenalty: 0.06 }, '₵220 lure, 8s trace. Costs 6% server yield.'),
+  part('hp_glass', 'honeypot', 'GLASS TRAP', 'GLASS', 160, 16, 2, { lure: 25, traceTime: 12, yieldPenalty: 0.1 }, 'Fake vault with $25 lure. Costs 10% server yield.'),
+  part('hp_mirror', 'honeypot', 'MIRROR VAULT', 'MIRROR', 750, 32, 4, { lure: 80, traceTime: 10, yieldPenalty: 0.08 }, 'Richer $80 lure and a 10s trace. Costs 8% server yield.'),
+  part('hp_abyss', 'honeypot', 'ABYSS TRAP', 'ABYSS', 2600, 55, 6, { lure: 220, traceTime: 8, yieldPenalty: 0.06 }, '$220 lure, 8s trace. Costs 6% server yield.'),
 ];
 
 export const PARTS_BY_CATEGORY: Record<PartCategory, PartDef[]> = {
@@ -217,7 +217,7 @@ export const CATEGORY_LABELS: Record<PartCategory, string> = {
   honeypot: 'HONEYPOT',
 };
 
-/** Cheapest part in a category (used for "from ₵x" labels). */
+/** Cheapest part in a category (used for "from $x" labels). */
 export function cheapestPart(category: PartCategory): PartDef {
   return PARTS_BY_CATEGORY[category].reduce((a, b) => (b.cost < a.cost ? b : a));
 }
@@ -288,7 +288,7 @@ export const PROGRAMS: Record<ProgramId, ProgramDef> = {
     id: 'laundry',
     name: 'LAUNDROMAT',
     branch: 'ECONOMY',
-    tagline: 'Turns idle compute into clean, spendable credits.',
+    tagline: 'Turns idle compute into clean, spendable dollars.',
     icon: 'coin',
     tiers: [
       { name: 'Not Installed', cost: 0, value: 0, blurb: 'No yield bonus.' },
@@ -341,7 +341,7 @@ export const ARCHETYPES: Archetype[] = [
   { name: 'Net Diver', note: 'Lives in the deep web. Hard target, heavy vault.' },
   { name: 'Black-Hat', note: 'Professional. Probably already knows you are reading this.' },
   { name: 'Ghost', note: 'No papers, no prints, no mercy.' },
-  { name: 'Data Broker', note: 'Trades in secrets. The vault is full of other people’s credits.' },
+  { name: 'Data Broker', note: 'Trades in secrets. The vault is full of other people’s dollars.' },
   { name: 'Rogue AI', note: 'A loose model with a wallet. It will not hold a grudge. Probably.' },
   { name: 'Fixer', note: 'Connects runners to jobs and skims a little off the top.' },
   { name: 'Null Cultist', note: 'Worships the crash. Encrypts everything twice.' },

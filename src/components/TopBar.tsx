@@ -37,10 +37,10 @@ export function TopBar() {
         <div className="hud">
           <div
             className="hud-credits"
-            aria-label={`Unbanked credits ${fmtCredits(st.credits)}, earning ${fmtCompact(income, 1)} per second`}
+            aria-label={`Unbanked dollars ${fmtCredits(st.credits)}, earning ${fmtCompact(income, 1)} per second`}
           >
             <b>{fmtCredits(st.credits)}</b>
-            <em>+₵{fmtRate(income)}/s</em>
+            <em>+${fmtRate(income)}/s</em>
           </div>
 
           <div className="hud-data" aria-label={`Data ${fmtCompact(st.data, 1)}`}>

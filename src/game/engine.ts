@@ -239,7 +239,7 @@ export function createInitialState(now = Date.now()): GameState {
   const baseAttack = 12;
   for (let i = 0; i < RIVAL_COUNT; i++) s.rivals.push(makeRival(s, baseAttack));
   pushLog(s, 'sys', 'ZEROTRACE shell online. Your plot holds one empty chassis — pick a motherboard in RIG.', 'system', now);
-  pushLog(s, 'info', 'Rivals can only steal UNBANKED credits, never parts. Bank often — banked credits are safe.', 'system', now);
+  pushLog(s, 'info', 'Rivals can only steal UNBANKED dollars, never parts. Bank often — banked dollars are safe.', 'system', now);
   pushLog(s, 'warn', `New-player shield active for ${fmtClock(SHIELD_SECONDS)}. Incoming raids cannot touch you yet.`, 'system', now);
   return s;
 }
@@ -342,7 +342,7 @@ function resolveOperation(
       pushLog(
         s,
         'good',
-        `BOTNET PLANTED // ${r.handle}: ${mode === 'skim' ? `SKIM active · +₵${fmtRate(skimRateFor(r.vault))}/s` : 'LEND active · your attack +8%'} for ${fmtClock(BOTNET_TTL)}.`,
+        `BOTNET PLANTED // ${r.handle}: ${mode === 'skim' ? `SKIM active · +$${fmtRate(skimRateFor(r.vault))}/s` : 'LEND active · your attack +8%'} for ${fmtClock(BOTNET_TTL)}.`,
         'hack',
         now,
       );
@@ -510,7 +510,7 @@ function resolveIncoming(s: GameState, inc: Incoming, events: GameEvent[], now: 
     s,
     loss >= 1 ? 'bad' : 'warn',
     loss >= 1
-      ? `BREACHED // ${inc.attacker} cracked ${srv.name} and stole ${fmtCredits(loss)} of your UNBANKED credits.${
+      ? `BREACHED // ${inc.attacker} cracked ${srv.name} and stole ${fmtCredits(loss)} of your UNBANKED dollars.${
           inc.kind === 'counter' ? ' Counter-hack — trace ends here.' : ''
         }`
       : `BREACHED // ${inc.attacker} cracked ${srv.name}, but your unbanked wallet was empty.${
@@ -608,14 +608,14 @@ function ambientLog(s: GameState, now: number): void {
   for (let i = 0; i < 5 && b === a; i++) b = pick(RUNNERS);
   const c = pick(RUNNERS);
   const templates: (() => string)[] = [
-    () => `${a} exfiltrated ₵${fmtRate(rand(120, 4800))} from ${b}'s unbanked wallet`,
+    () => `${a} exfiltrated $${fmtRate(rand(120, 4800))} from ${b}'s unbanked wallet`,
     () => `${a} bounced a raid off ${b}'s honeypot and lost the trace`,
     () => `${a} is port-scanning ${c}'s subnet`,
     () => `#nullmarket chatter: ${c} moved a server offshore ahead of a raid`,
     () => `${a} got burned by a honeypot. Rookie mistake.`,
     () => `${b} just posted a bounty on ${a}`,
     () => `${a} planted a botnet on ${b}'s billing node and went quiet`,
-    () => `tip from ${c}: “bank your credits — rivals can only steal what's unbanked.”`,
+    () => `tip from ${c}: “bank your dollars — rivals can only steal what's unbanked.”`,
     () => `${a}'s rig went dark mid-job. Someone got there first.`,
     () => `${c} swears the new Q-LATTICE silicon pays for itself`,
     () => `ghost signal from ${a}: “anyone else seeing botnets everywhere?”`,
@@ -950,7 +950,7 @@ export function bankAll(s: GameState, now = Date.now()): ActionResult & { amount
   pushLog(
     s,
     'sys',
-    `VAULT // banked ${fmtCredits(amount)}. Banked credits are safe from raids; purchases draw from the vault automatically.`,
+    `VAULT // banked ${fmtCredits(amount)}. Banked dollars are safe from raids; purchases draw from the vault automatically.`,
     'system',
     now,
   );

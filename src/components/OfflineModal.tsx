@@ -33,8 +33,8 @@ export function OfflineModal() {
 
         <div className="modal-grid">
           <div>
-            <small>UNBANKED CREDITS</small>
-            <b>+₵{fmtCompact(report.credits)}</b>
+            <small>UNBANKED DOLLARS</small>
+            <b>+${fmtCompact(report.credits)}</b>
           </div>
           <div>
             <small>DATA</small>

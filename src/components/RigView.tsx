@@ -259,7 +259,7 @@ export function RigView() {
                   {s.botnet && s.botnet.cluesSeen > 0 && <i className="server-tag server-tag-warn">?</i>}
                 </span>
                 <span className="server-tab-meta">
-                  {s.boardId ? `₵${fmtRate(sd?.yieldNet ?? 0)}/s · ${Math.round(sd?.temp ?? 0)}°C${hot ? '!' : ''}` : 'EMPTY'}
+                  {s.boardId ? `$${fmtRate(sd?.yieldNet ?? 0)}/s · ${Math.round(sd?.temp ?? 0)}°C${hot ? '!' : ''}` : 'EMPTY'}
                 </span>
               </button>
             );
@@ -281,14 +281,14 @@ export function RigView() {
       </section>
 
       {/* ---------------- vault ---------------- */}
-      <section className="vault" aria-label="Credits">
+      <section className="vault" aria-label="Dollars">
         <div className="vault-cols">
           <div className="vault-col">
             <span className="vault-label">
               <i className="live-dot" aria-hidden="true" /> UNBANKED · AT RISK
             </span>
             <b className="vault-num">{fmtCredits(st.credits)}</b>
-            <span className="vault-sub">+₵{fmtRate(income)}/s income</span>
+            <span className="vault-sub">+${fmtRate(income)}/s income</span>
           </div>
           <div className="vault-col">
             <span className="vault-label">BANKED · SAFE</span>
@@ -301,7 +301,7 @@ export function RigView() {
           className="btn vault-btn"
           onClick={bank}
           disabled={st.credits < 1}
-          aria-label="Bank all unbanked credits"
+          aria-label="Bank all unbanked dollars"
         >
           BANK ALL <small>{fmtCredits(st.credits)}</small>
         </button>
@@ -355,7 +355,7 @@ export function RigView() {
             <div className="fact-row">
               <span className="fact">
                 <small>YIELD</small>
-                <b>₵{fmtRate(d.yieldNet)}/s</b>
+                <b>${fmtRate(d.yieldNet)}/s</b>
               </span>
               <span className="fact">
                 <small>DEFENSE</small>
@@ -373,7 +373,7 @@ export function RigView() {
 
             {srv.hosting === 'offshore' && (
               <p className="srv-note">
-                Offshore host takes ₵{fmtRate(d.rent)}/s rent; gross yield is −20% and rivals find this box far less often.
+                Offshore host takes ${fmtRate(d.rent)}/s rent; gross yield is −20% and rivals find this box far less often.
               </p>
             )}
             {anomalyClue && (
@@ -491,7 +491,7 @@ export function RigView() {
             <span className="mobo-brand-tag">{d.board ? d.board.tag : 'EMPTY'}</span>
             <b>{d.board ? d.board.name : 'NO BOARD'}</b>
             <span className="mobo-brand-meta">
-              {d.board ? `₵${fmtRate(d.yieldNet)}/s · ${Math.round(d.temp)}°C` : 'pick a board below'}
+              {d.board ? `$${fmtRate(d.yieldNet)}/s · ${Math.round(d.temp)}°C` : 'pick a board below'}
             </span>
             {d.overheating && <span className="mobo-warn">THROTTLE {Math.round(d.throttle * 100)}%</span>}
           </div>

@@ -30,7 +30,7 @@ function opRewardText(op: Operation): string {
     case 'counter':
       return `${fmtPct(op.chance)} odds · +${fmtCredits(op.lootCredits)} · +${op.lootData} data`;
     case 'plant':
-      return `${op.botnetMode === 'skim' ? 'SKIM · +₵/s' : 'LEND · +8% ATK'} · ${fmtPct(op.chance)} odds`;
+      return `${op.botnetMode === 'skim' ? 'SKIM · +$/s' : 'LEND · +8% ATK'} · ${fmtPct(op.chance)} odds`;
     case 'raid':
       return `${fmtPct(op.chance)} odds · +${fmtCredits(op.lootCredits)}${op.trapMapped ? ' (trap mapped)' : ''} · +${op.lootData} data`;
   }
@@ -140,7 +140,7 @@ export function OpsView() {
                       <span>{fmtClock(left)}</span>
                     </div>
                     <span className="botnet-row-sub">
-                      {b.mode === 'skim' ? `+₵${fmtRate(skimRateFor(r.vault))}/s skimmed (unbanked)` : '+8% attack power lent from its CPU'}
+                      {b.mode === 'skim' ? `+$${fmtRate(skimRateFor(r.vault))}/s skimmed (unbanked)` : '+8% attack power lent from its CPU'}
                     </span>
                     <Bar pct={clamp(left / BOTNET_TTL, 0, 1)} label={`${BOTNET_LABEL[b.mode]} botnet time remaining`} />
                   </div>

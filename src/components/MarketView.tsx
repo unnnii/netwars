@@ -118,7 +118,7 @@ export function MarketView() {
                   <b>{s.name}</b>
                 </span>
                 <span className="server-tab-meta">
-                  {s.boardId && sd ? `₵${fmtRate(sd.yieldNet)}/s · ${Math.round(sd.temp)}°C` : 'EMPTY'}
+                  {s.boardId && sd ? `$${fmtRate(sd.yieldNet)}/s · ${Math.round(sd.temp)}°C` : 'EMPTY'}
                 </span>
               </button>
             );
@@ -353,7 +353,7 @@ export function MarketView() {
               </li>
               <li>
                 <span>Current net yield</span>
-                <b>₵{fmtRate(d.yieldNet)}/s</b>
+                <b>${fmtRate(d.yieldNet)}/s</b>
               </li>
             </ul>
             {srv.hosting === 'local' ? (

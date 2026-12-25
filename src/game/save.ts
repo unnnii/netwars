@@ -60,6 +60,12 @@ export function loadGame(now = Date.now()): LoadResult {
     saved.incoming = Array.isArray(saved.incoming) ? saved.incoming : [];
     saved.counterOffers = Array.isArray(saved.counterOffers) ? saved.counterOffers : [];
     saved.ops = Array.isArray(saved.ops) ? saved.ops : [];
+    // Older saves baked the previous currency mark into stored feed text.
+    saved.log = (Array.isArray(saved.log) ? saved.log : []).map((entry) =>
+      typeof entry.text === 'string' && entry.text.includes('₵')
+        ? { ...entry, text: entry.text.replace(/₵/g, '$') }
+        : entry,
+    );
 
     const elapsed = Math.max(0, (now - saved.savedAt) / 1000);
     if (elapsed < 15) {
