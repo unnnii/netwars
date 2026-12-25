@@ -12,7 +12,7 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-  { id: 'home', label: 'HOME', icon: 'terminal' },
+  { id: 'home', label: 'HOME', icon: 'server' },
   { id: 'grid', label: 'GRID', icon: 'grid' },
   { id: 'rig', label: 'RIG', icon: 'cpu' },
   { id: 'software', label: 'TOOLS', icon: 'code' },
@@ -42,7 +42,7 @@ export function NavRail() {
       {NAV.map((item) => {
         const active = view === item.id;
         let badge: 'ready' | 'alert' | null = null;
-        if (item.id === 'rig' && hwReady) badge = 'ready';
+        if (item.id === 'home' && hwReady) badge = 'ready';
         if (item.id === 'software' && swReady) badge = 'ready';
         if (item.id === 'defense' && incoming > 0) badge = 'alert';
         return (

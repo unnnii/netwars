@@ -7,9 +7,8 @@ const ART: Record<ViewId, ReactNode> = {
       <circle cx="300" cy="300" r="282" />
       <circle cx="300" cy="300" r="222" strokeDasharray="2 10" />
       <circle cx="300" cy="300" r="162" />
-      <rect x="232" y="232" width="136" height="136" rx="30" />
-      <rect x="266" y="266" width="68" height="68" rx="14" />
-      <path d="M264 232v-34M300 232v-34M336 232v-34M264 368v34M300 368v34M336 368v34M232 264h-34M232 300h-34M232 336h-34M368 264h34M368 300h34M368 336h34" />
+      <rect x="206" y="150" width="188" height="300" rx="40" />
+      <rect x="240" y="186" width="120" height="86" rx="18" />
     </>
   ),
   grid: (

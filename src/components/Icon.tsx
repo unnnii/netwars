@@ -21,7 +21,8 @@ export type IconName =
   | 'check'
   | 'arrow'
   | 'clock'
-  | 'target';
+  | 'target'
+  | 'server';
 
 const ICONS: Record<IconName, ReactNode> = {
   grid: (
@@ -140,6 +141,14 @@ const ICONS: Record<IconName, ReactNode> = {
       <circle cx="12" cy="12" r="7.5" />
       <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
       <circle cx="12" cy="12" r="1.5" />
+    </>
+  ),
+  server: (
+    <>
+      <rect x="5.5" y="3" width="13" height="18" rx="2.5" />
+      <path d="M9 7.75h6M9 12h6" />
+      <circle cx="9.3" cy="16.6" r="0.6" />
+      <circle cx="12.3" cy="16.6" r="0.6" />
     </>
   ),
 };
